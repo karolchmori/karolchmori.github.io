@@ -42,22 +42,12 @@ import HomeFooter from '../components/pages/home-footer.astro';
 						<section class="home-blog">
 							<HomeBlog/>
 						</section>
-						<div class="l2-last">
-							<section class="home-credits">
+						<section class="home-credits">
 								<HomeCredits/>
-							</section>
-						</div>
-
-						<div class="layer-3-wrap">
-							<section class="layer-3">
-								<div class="home-ribbon home-ribbon--reverse">
-									<HomeRibbon/>
-								</div>
-								<section class="home-footer">
-									<HomeFooter/>
-								</section>
-							</section>
-						</div>
+						</section>
+						<section class="home-footer">
+								<HomeFooter/>
+						</section>
 					</div>
 				</section>
 
@@ -121,7 +111,7 @@ import HomeFooter from '../components/pages/home-footer.astro';
 		z-index: 2;
 		margin-top: -5vh;
 		background-color: rgb(22, 17, 19);
-		background-image: url('../assets/BG/BG_MainHome_High_Sections_v01.jpg');
+		background-image: url('../assets/BG/BG_MainHome_High_Sections_v02.jpg');
 		background-size: cover;
 		background-position: top center;
 		background-repeat: no-repeat;
@@ -164,23 +154,6 @@ import HomeFooter from '../components/pages/home-footer.astro';
 		margin: 0 -8vw;
 	}
 
-	.l2-last {
-		position: sticky;
-		top: 0; 
-		min-height: 70vh;
-		margin: 0 -2rem; 
-		padding: 0 2rem;
-		background-color: rgb(22, 17, 19);
-		background-image: url('../assets/BG/BG_MainHome_High_Sections_v01.jpg');
-		background-size: var(--l2-bg-size, cover);
-		background-position: var(--l2-bg-pos, center top);
-		background-repeat: no-repeat;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-	}
-
-
 
 	.home-credits {
 		position: relative;
@@ -189,27 +162,6 @@ import HomeFooter from '../components/pages/home-footer.astro';
 		flex-direction: column;
 	}
 
-	/* -------------------------------------------------------------- */
-	/* ------------------------- LAYER 3 ---------------------------- */
-	/* -------------------------------------------------------------- */
-	.layer-3-wrap {
-		position: relative;
-		z-index: 3;
-		margin: 0 -2rem; 
-	}
-
-	.layer-3 {
-		position: relative;  
-		min-height: var(--l3-height);
-		clip-path: polygon(0 0, 100% 5vh, 100% 100%, 0 100%); 
-		background: rgb(73, 62, 67);
-	}
-
-	
-	.home-ribbon.home-ribbon--reverse {
-		transform: rotate(1.3deg);    
-		transform: rotate(atan2(5vh, 100vw));   
-	}
 
 	.home-footer {
 		padding-top: calc(3rem + 6vh);  
@@ -267,40 +219,3 @@ import HomeFooter from '../components/pages/home-footer.astro';
 
 </style>
 
-<script>
-	const el = document.querySelector<HTMLElement>('.l2-last');
-	const layer2 = document.querySelector<HTMLElement>('.layer-2');
-	const wrap = document.querySelector<HTMLElement>('.layer-3-wrap');
-
-	if (el && layer2 && wrap) {
-		let imgW = 0;
-		let imgH = 0;
-		const bgUrl = getComputedStyle(layer2).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
-		if (bgUrl) {
-			const img = new Image();
-			img.onload = () => {
-				imgW = img.naturalWidth;
-				imgH = img.naturalHeight;
-				update();
-			};
-			img.src = bgUrl;
-		}
-
-		const update = () => {
-			if (!imgW || !imgH) return;
-			const W = layer2.clientWidth;
-			const H = layer2.clientHeight;
-			const scale = Math.max(W / imgW, H / imgH);
-			const sw = imgW * scale;
-			const sh = imgH * scale;
-			const naturalTop = wrap.offsetTop - el.offsetHeight;
-			el.style.setProperty('--l2-bg-size', `${sw}px ${sh}px`);
-			el.style.setProperty('--l2-bg-pos', `${(W - sw) / 2}px ${-naturalTop}px`);
-		};
-
-		window.addEventListener('resize', update);
-		window.addEventListener('load', update);
-		const ro = new ResizeObserver(update);
-		ro.observe(layer2);
-	}
-</script>
