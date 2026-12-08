@@ -48,8 +48,6 @@ import HomeFooter from '../components/pages/home-footer.astro';
 							</section>
 						</div>
 
-						<!-- Layer 3 lives INSIDE the container of the pinned credits, so the credits
-						     stay pinned for as long as layer 3 is sliding over them (no spacer needed). -->
 						<div class="layer-3-wrap">
 							<section class="layer-3">
 								<div class="home-ribbon home-ribbon--reverse">
@@ -87,7 +85,7 @@ import HomeFooter from '../components/pages/home-footer.astro';
 
 	:root {
 		--home-title: #BDAEB2;
-		--l3-height: 60vh;   /* height of layer 3 = how much of the screen it covers at the end of the page */
+		--l3-height: 60vh; 
 	}
 
 	/* -------------------------------------------------------------- */
@@ -122,7 +120,6 @@ import HomeFooter from '../components/pages/home-footer.astro';
 		position: relative;
 		z-index: 2;
 		margin-top: -5vh;
-		/* Background now lives on the layer itself, so it scrolls with the content */
 		background-color: rgb(22, 17, 19);
 		background-image: url('../assets/BG/BG_MainHome_High_Sections_v01.jpg');
 		background-size: cover;
@@ -133,38 +130,14 @@ import HomeFooter from '../components/pages/home-footer.astro';
 
 	.l2-content {
 		position: relative;
-		padding: 2rem 2rem 0;   /* no bottom padding: layer 3 ends flush with the page */
+		padding: 2rem 2rem 0; 
 	}
 
-	/* The credits are pinned. They stay put while layer 3 (which is inside the
-	   same container) slides over them. Everything before them scrolls normally. */
-	.l2-last {
-		position: sticky;
-		top: 0;  /* 0 when it fits; negative (set by the script) when taller than the screen */
-		min-height: 70vh;
-
-		/* The pinned block carries its own copy of the background, so the credits and
-		   their background stay still together while layer 3 slides over them. */
-		margin: 0 -2rem;          /* full-bleed: cancels .l2-content's side padding */
-		padding: 0 2rem;
-		background-color: rgb(22, 17, 19);
-		background-image: url('../assets/BG/BG_MainHome_High_Sections_v01.jpg');
-		/* The script sets these so this copy shows exactly the same part of the image
-		   as layer 2's background does at this spot (no visible seam). */
-		background-size: var(--l2-bg-size, cover);
-		background-position: var(--l2-bg-pos, center top);
-		background-repeat: no-repeat;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-	}
 
 	
-
-	/* Ribbon: positioned from the top of layer 2 (.l2-content), right under the slanted edge */
 	.home-ribbon {
 		position: absolute;
-		top: 2vh;                                   /* tweak between 1.5vh and 3vh if needed */
+		top: 2vh; 
 		left: 0;
 		width: 100%;
 		height: 5.4vh;
@@ -172,16 +145,11 @@ import HomeFooter from '../components/pages/home-footer.astro';
 		z-index: 10;
 		display: flex;
 		align-items: center;
-		transform: rotate(-1.3deg);                 /* fallback */
-		transform: rotate(atan2(-5vh, 100vw));      /* matches the clip-path slope on any screen */
+		transform: rotate(-1.3deg);  
+		transform: rotate(atan2(-5vh, 100vw)); 
 		box-sizing: border-box;
 	}
 
-	/* Same ribbon, opposite tilt: used at the top of layer 3, follows its slanted edge */
-	.home-ribbon.home-ribbon--reverse {
-		transform: rotate(1.3deg);                  /* fallback */
-		transform: rotate(atan2(5vh, 100vw));       /* matches layer 3's clip-path slope */
-	}
 
 	.home-portfolio {
 		position: relative;
@@ -191,10 +159,27 @@ import HomeFooter from '../components/pages/home-footer.astro';
 		margin-bottom: 6vh;
 	}
 
-	/* Blog band: full-bleed, cancels the side padding of .l2-content */
+
 	.home-blog {
 		margin: 0 -8vw;
 	}
+
+	.l2-last {
+		position: sticky;
+		top: 0; 
+		min-height: 70vh;
+		margin: 0 -2rem; 
+		padding: 0 2rem;
+		background-color: rgb(22, 17, 19);
+		background-image: url('../assets/BG/BG_MainHome_High_Sections_v01.jpg');
+		background-size: var(--l2-bg-size, cover);
+		background-position: var(--l2-bg-pos, center top);
+		background-repeat: no-repeat;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
 
 
 	.home-credits {
@@ -210,18 +195,24 @@ import HomeFooter from '../components/pages/home-footer.astro';
 	.layer-3-wrap {
 		position: relative;
 		z-index: 3;
-		margin: 0 -2rem;   /* sits right after the credits; -2rem cancels .l2-content's side padding */
+		margin: 0 -2rem; 
 	}
 
 	.layer-3 {
-		position: relative;   /* anchor for the ribbon */
+		position: relative;  
 		min-height: var(--l3-height);
-		clip-path: polygon(0 0, 100% 5vh, 100% 100%, 0 100%);   /* high on the left, low on the right */
+		clip-path: polygon(0 0, 100% 5vh, 100% 100%, 0 100%); 
 		background: rgb(73, 62, 67);
 	}
 
+	
+	.home-ribbon.home-ribbon--reverse {
+		transform: rotate(1.3deg);    
+		transform: rotate(atan2(5vh, 100vw));   
+	}
+
 	.home-footer {
-		padding-top: calc(3rem + 6vh);   /* extra 6vh keeps the content clear of the ribbon */
+		padding-top: calc(3rem + 6vh);  
 		position: relative;
 		display: flex;
 		align-items: center;
@@ -233,15 +224,6 @@ import HomeFooter from '../components/pages/home-footer.astro';
 	/* -------------------------------------------------------------- */
 	.home-container {
 		width: 100%;
-	}
-
-	.home-title {
-		color: var(--home-title);
-		font-family: 'Barqen', sans-serif;
-		text-transform: uppercase;
-		font-weight: 700;
-		letter-spacing: 4px;
-		user-select: none;
 	}
 
 	section {
@@ -265,8 +247,6 @@ import HomeFooter from '../components/pages/home-footer.astro';
 			filter: blur(1.6px) brightness(0.7);
 		}
 
-		/* ribbon needs no override: the atan2() rule follows the portrait slope */
-
 		.home-blog-container {
 			padding: 22px 8vw;
 			gap: 11px;
@@ -278,10 +258,6 @@ import HomeFooter from '../components/pages/home-footer.astro';
 
 		.home-blog-btn {
 			font-size: 14px;
-		}
-
-		.home-title {
-			font-size: 6.5vh;
 		}
 
 		.home-credits {
