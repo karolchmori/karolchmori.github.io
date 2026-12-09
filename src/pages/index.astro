@@ -6,7 +6,6 @@ import { SITE_DESCRIPTION, SITE_TITLE, DEMOREEL } from '../consts';
 import "../styles/animations.css";
 
 import Vignette from '../components/widgets/Vignette.astro';
-import HorizontalCarousel from '../components/widgets/HorizontalCarousel.astro';
 import HomeRibbon from '../components/props/HomeRibbon.astro';
 
 import HomeHero from '../components/pages/home-hero.astro';
@@ -14,6 +13,8 @@ import HomePortfolio from '../components/pages/home-portfolio.astro';
 import HomeBlog from '../components/pages/home-blog.astro';
 import HomeCredits from '../components/pages/home-credits.astro';
 import HomeFooter from '../components/pages/home-footer.astro';
+
+import VideoModal from '../components/widgets/VideoModal.astro';
 
 ---
 
@@ -55,7 +56,7 @@ import HomeFooter from '../components/pages/home-footer.astro';
 		</div>
 		<Footer/>
 		<Vignette />
-
+		<VideoModal trigger="#showreelPlay" platform="vimeo" idVideo={DEMOREEL}/>
 
 	</body>
 </html>
