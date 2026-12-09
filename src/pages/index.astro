@@ -6,14 +6,16 @@ import { SITE_DESCRIPTION, SITE_TITLE, DEMOREEL } from '../consts';
 import "../styles/animations.css";
 
 import Vignette from '../components/widgets/Vignette.astro';
+import HorizontalCarousel from '../components/widgets/HorizontalCarousel.astro';
 import HomeRibbon from '../components/props/HomeRibbon.astro';
+
+
 
 import HomeHero from '../components/pages/home-hero.astro';
 import HomePortfolio from '../components/pages/home-portfolio.astro';
 import HomeBlog from '../components/pages/home-blog.astro';
 import HomeCredits from '../components/pages/home-credits.astro';
 import HomeFooter from '../components/pages/home-footer.astro';
-
 import VideoModal from '../components/widgets/VideoModal.astro';
 
 ---
@@ -25,18 +27,19 @@ import VideoModal from '../components/widgets/VideoModal.astro';
 	</head>
 	<body>
 		<Header showThemeToggle={false}/>
-
+		
 		<div class="home-container">
-			<main class="stack">
-				<section class="layer-1">
-					<HomeHero/>
-				</section>
-
-				<section class="layer-2">
-					<div class="l2-content">
-						<div class="home-ribbon">
-							<HomeRibbon/>
-						</div>
+			<main>
+				<div class="overlap-group">
+					<section class="home-hero">
+						<HomeHero/>
+					</section>
+					<div class="home-ribbon">
+						<HomeRibbon/>
+					</div>
+					
+				
+					<div class="rest">
 						<section class="home-portfolio">
 							<HomePortfolio/>
 						</section>
@@ -44,116 +47,139 @@ import VideoModal from '../components/widgets/VideoModal.astro';
 							<HomeBlog/>
 						</section>
 						<section class="home-credits">
-								<HomeCredits/>
+							<HomeCredits/>
+							
 						</section>
 						<section class="home-footer">
-								<HomeFooter/>
+							<HomeFooter/>
+							
+
 						</section>
 					</div>
-				</section>
-
+				</div>
+				
 			</main>
 		</div>
 		<Footer/>
 		<Vignette />
 		<VideoModal trigger="#showreelPlay" platform="vimeo" idVideo={DEMOREEL}/>
 
+
 	</body>
 </html>
 
 
-<style>
-
+<style> 
 
 	body {
-		margin: 0;
-		padding: 0;
 		-webkit-tap-highlight-color: transparent;
 		-webkit-user-drag: none;
 		-webkit-touch-callout: none;
 		-webkit-user-select: none;
 	}
 
+
 	:root {
-		--home-title: #BDAEB2;
-		--l3-height: 60vh; 
-	}
+        --home-title: #BDAEB2;
+    }
+	
 
-	/* -------------------------------------------------------------- */
-	/* ------------------------- LAYER 1 ---------------------------- */
-	/* -------------------------------------------------------------- */
-	.layer-1 {
-		position: sticky;
-		top: 0;
-		z-index: 1;
-		height: 90vh;
-		display: grid;
-		place-items: center;
-	}
 
-	.layer-1::before {
+	/* -------------------------------------------------------------- */ 
+	/* ---------------------- MAIN SECTIONS ------------------------- */ 
+	/* -------------------------------------------------------------- */ 
+	.home-container::before {
 		content: "";
 		position: absolute;
 		inset: 0;
-		background-image: url('../assets/BG/BG_MainHome_High_Home_v01.jpg');
-		background-repeat: no-repeat;
-		background-size: cover;
-		background-position: top center;
-		filter: blur(1.6px) brightness(1);
-		transform: scale(1.0);
+		transform: scale(1);
 		z-index: -1;
+		
 	}
 
-	/* -------------------------------------------------------------- */
-	/* ------------------------- LAYER 2 ---------------------------- */
-	/* -------------------------------------------------------------- */
-	.layer-2 {
-		position: relative;
-		z-index: 2;
-		margin-top: -5vh;
-		background-color: rgb(22, 17, 19);
-		background-image: url('../assets/BG/BG_MainHome_High_Sections_v02.jpg');
-		background-size: cover;
-		background-position: top center;
-		background-repeat: no-repeat;
-		clip-path: polygon(0 5vh, 100% 0, 100% 100%, 0 100%);
+	.home-container{
+		width: 100%;
 	}
-
-	.l2-content {
-		position: relative;
-		padding: 2rem 2rem 0; 
-	}
-
-
 	
-	.home-ribbon {
+
+
+	.home-title {
+        color: var(--home-title); 
+		font-family: 'Barqen', sans-serif;
+		text-transform: uppercase;
+		font-weight: 700;
+		letter-spacing: 4px;
+		user-select: none;
+	}
+
+
+	.overlap-group {
+		position: relative;
+		isolation: isolate;
+	}
+
+	.home-hero {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        min-height: 89vh;
+        overflow: hidden;
+		display: flex;
+        align-items: center;
+        justify-content: center;
+		
+    }
+
+
+    .home-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url('../assets/BG/BG_MainHome_High_Home_v01.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: top center;
+        filter: blur(1.6px) brightness(1);
+        transform: scale(1.0);
+        z-index: -1;
+    }
+
+	.home-ribbon{
 		position: absolute;
-		top: 2vh; 
-		left: 0;
+		top: 86vh;
+		left: 0.1%;
 		width: 100%;
 		height: 5.4vh;
 		overflow: hidden;
 		z-index: 10;
 		display: flex;
 		align-items: center;
-		transform: rotate(-1.3deg);  
-		transform: rotate(atan2(-5vh, 100vw)); 
+		transform: rotate(-1.3deg);
 		box-sizing: border-box;
 	}
 
 
+	.rest {
+		position: relative;
+		z-index: 2;
+		background-image: url('../assets/BG/BG_MainHome_High_Sections_v02.jpg');
+		background-repeat: no-repeat;
+		background-size: cover;
+		background-position: top center;
+		
+		clip-path: polygon(0 2.3%, 100% 0, 100% 100%, 0 100%);
+    	margin-top: -3.5vh;
+	}
+
+	
 	.home-portfolio {
 		position: relative;
 		display: flex;
-		flex-direction: column;
-		align-items: center;
+        align-items: center;
+        justify-content: center;
 		margin-bottom: 6vh;
 	}
 
-
-	.home-blog {
-		margin: 0 -8vw;
-	}
 
 
 	.home-credits {
@@ -165,23 +191,22 @@ import VideoModal from '../components/widgets/VideoModal.astro';
 
 
 	.home-footer {
-		padding-top: calc(3rem + 6vh);  
 		position: relative;
 		display: flex;
 		align-items: center;
 		flex-direction: column;
 	}
-
-	/* -------------------------------------------------------------- */
-	/* ------------------------- SHARED ----------------------------- */
-	/* -------------------------------------------------------------- */
-	.home-container {
-		width: 100%;
-	}
+	
 
 	section {
 		display: block;
 		scroll-snap-align: start;
+	}
+
+
+	body {
+		margin: 0;
+		padding: 0;
 	}
 
 	main {
@@ -191,17 +216,75 @@ import VideoModal from '../components/widgets/VideoModal.astro';
 		padding: 0;
 	}
 
-	/* -------------------------------------------------------------- */
-	/* ------------------- PHONE MODIFICATIONS ---------------------- */
-	/* -------------------------------------------------------------- */
-	@media (orientation: portrait), (max-aspect-ratio: 9/16) {
 
-		.layer-1::before {
+	.home-blog-container {
+		background-color: #0e080a8c;
+		padding: 28px 40px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 90px;
+		flex-wrap: wrap;
+	}
+	
+
+	.home-blog-text {
+		margin: 0;
+		font-size: 19px;
+		font-weight: 300;
+		color: #C0B1B5;
+		text-align: center;
+	}
+
+	.home-blog-btn {
+		background-color: #BA4964;
+		color: #ece5d4;
+		border: none;
+		padding: 8px 30px;
+		border-radius: 6px;
+		font-size: 16px;
+		font-weight: 500;
+		letter-spacing: 0.5px;
+		text-decoration: none;
+		cursor: pointer;
+		white-space: nowrap;
+	}
+
+	.home-blog-btn:hover {
+		opacity: 0.9;
+	}
+
+
+
+
+
+	/* -------------------------------------------------------------- */ 
+	/* ------------------- PHONE MODIFICATIONS ---------------------- */ 
+	/* -------------------------------------------------------------- */ 
+	
+
+	@media (orientation: portrait), (max-aspect-ratio: 9/16) {
+		
+		.home-hero {
+			min-height: 86vh;
+		}
+		
+		.home-hero::before {
 			filter: blur(1.6px) brightness(0.7);
 		}
 
+		.rest {
+			clip-path: polygon(0 1.2%, 100% 0, 100% 100%, 0 100%);
+			margin-top: -3.5vh;
+		}
+
+		.home-ribbon{
+			top: 83vh;
+			transform: rotate(-5deg);
+		}
+
 		.home-blog-container {
-			padding: 22px 8vw;
+			padding: 22px 40px;
 			gap: 11px;
 		}
 
@@ -213,9 +296,18 @@ import VideoModal from '../components/widgets/VideoModal.astro';
 			font-size: 14px;
 		}
 
+
+		.home-title {
+			font-size: 6.5vh;
+		}
+
+		
 		.home-credits {
 			padding: 6vh 0 8vh;
 		}
+
+		
+
 	}
 
 </style>
