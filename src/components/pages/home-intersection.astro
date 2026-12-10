@@ -2,18 +2,15 @@
 ---
 
 <section class="home-intersection" aria-label="Continue to another section">
-    <div class="home-intersection-tab" aria-hidden="true">♠ ♥ ♣ ♦</div>
-
     <div class="home-intersection-container">
-        <a href="/about-me" class="home-aboutme-btn">
-            About me
-            <span class="home-intersection-badge" aria-hidden="true">!</span>
-        </a>
+        <a href="/about-me" class="home-aboutme-btn">About me</a>
         <a href="/blog" class="home-blog-btn">
             Blog
             <span class="home-intersection-badge" aria-hidden="true">!</span>
         </a>
     </div>
+
+    <div class="home-intersection-tab" aria-hidden="true">♠ ♥ ♣ ♦</div>
 </section>
 
 <style>
@@ -21,37 +18,30 @@
         --rose: #c9476b;
         --rose-btn: #c5566f;
         --cream: #f4d9c6;
-        --plum: #2b1b26;
         --plum-text: #6b4a55;
-        --tray: #0d070b;
+        --outline: #050304;
+        --tray-top: #0d070b;
+        --tray-bottom: #160d12;
+        --ledge: #24161d;
         --badge: #d9363e;
 
-        position: relative;
-        padding: 3.5rem 1rem 2rem;
+        /* bottom edge: 3px rose + 14px ledge + 3px dark line */
+        --edge: 20px;
 
-        /* full-width tray + rose top line, without changing the element's width */
+        position: relative;
+        z-index: 1; /* lets the tab hang over the next section */
+        padding: 3.25rem 1rem calc(3rem + var(--edge));
+
+        /* full-width tray: rose line, gradient, then the layered bottom edge */
         border-image: linear-gradient(
             to bottom,
             var(--rose) 0 3px,
-            var(--tray) 3px
+            var(--tray-top) 3px,
+            var(--tray-bottom) calc(100% - var(--edge)),
+            var(--rose) calc(100% - var(--edge)) calc(100% - 17px),
+            var(--ledge) calc(100% - 17px) calc(100% - 3px),
+            var(--outline) calc(100% - 3px)
         ) fill 0 / / 0 100vmax;
-    }
-
-
-    /* The tab on top of the tray */
-    .home-intersection-tab {
-        position: absolute;
-        top: 1.5px; /* middle of the 3px line */
-        left: 50%;
-        transform: translate(-50%, -50%);
-        padding: 0.25rem 2.5rem 0.2rem;
-        padding-right: calc(2.5rem - 0.4em);
-        background: var(--rose);
-        color: var(--cream);
-        font-size: 2rem;
-        letter-spacing: 0.4em;
-        line-height: 1.1;
-        border-radius: 8px 8px 0 0;
     }
 
     /* The toggle */
@@ -60,9 +50,9 @@
         width: min(90%, 1400px);
         margin-inline: auto;
         padding: 3px;
-        background: var(--plum);
+        background: var(--outline);
         border-radius: 8px;
-        box-shadow: 0 0 0 1px rgba(244, 217, 198, 0.15);
+        box-shadow: 0 0 0 1px rgba(244, 217, 198, 0.12);
     }
 
     .home-intersection-container a {
@@ -91,7 +81,7 @@
         color: var(--plum-text);
         background: var(--cream);
         border-radius: 0 6px 6px 0;
-        border-left: 2px solid var(--plum);
+        border-left: 2px solid var(--outline);
     }
 
     .home-intersection-container a:hover {
@@ -117,6 +107,25 @@
         line-height: 18px;
         text-align: center;
         letter-spacing: 0;
-        box-shadow: 0 0 0 2px var(--plum);
+        box-shadow: 0 0 0 2px var(--outline);
+    }
+
+    /* The suit tab, hanging from the bottom rose line */
+    .home-intersection-tab {
+        position: absolute;
+        top: calc(100% - var(--edge));
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 0.3rem 2.25rem 0.35rem;
+        padding-right: calc(2.25rem - 0.4em);
+        background: var(--rose);
+        color: var(--cream);
+        font-size: 1.75rem;
+        letter-spacing: 0.4em;
+        line-height: 1.1;
+        white-space: nowrap;
+        border: 3px solid var(--outline);
+        border-top: none;
+        border-radius: 0 0 8px 8px;
     }
 </style>

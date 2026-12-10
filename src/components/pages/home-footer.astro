@@ -1,98 +1,313 @@
 ---
-import TearableTicket from '../../components/props/TearableTicket.astro';
+interface Props {
+    href?: string;
+}
 
-
-
-
+const { href = '/contact' } = Astro.props;
 ---
 
-<div class="home-footer-container">
-    <p class="home-subhead">Got a problem?</p>
-    <span class="home-title">Let's transform it</span>
-    <TearableTicket/>
+<div class="next-level-container">
+    <div class="next-level-row">
 
+        <!-- Chip stack: the winnings -->
+        <div class="next-level-chips" aria-hidden="true">
+            <span class="chip chip-plum"><span class="chip-core">♠</span></span>
+            <span class="chip chip-cream"><span class="chip-core">♣</span></span>
+            <span class="chip chip-rose"><span class="chip-core">♥</span></span>
+        </div>
 
+        <div class="next-level-text">
+            <span class="next-level-title">Level cleared</span>
+            <span class="next-level-sub">All chips collected</span>
+        </div>
+
+        <div class="next-level-path" aria-hidden="true"></div>
+
+        <!-- Signpost + arrow button -->
+        <div class="next-level-go">
+            <div class="next-level-sign" aria-hidden="true">Contact me</div>
+            <div class="next-level-pole" aria-hidden="true"></div>
+
+            <a href={href} class="next-level-btn" aria-label="Next level: contact me">
+                <span class="next-level-btn-base"></span>
+                <span class="next-level-btn-face">
+                    <span class="next-level-btn-fill">Next level</span>
+                </span>
+            </a>
+        </div>
+
+    </div>
 </div>
 
-
 <style>
+    .next-level-container {
+        --rose: #c9476b;
+        --cream: #f4d9c6;
+        --card: #e9dedb;
+        --plum: #6b4a55;
+        --outline: #050304;
+        --area-bg: #35232c;
+        --muted: #a38c95;
 
-    .home-footer-container {
-        display: grid;
-        align-content: start;
-        grid-template-areas:
-            "subhead"
-            "header";
+        width: min(100%, 1500px);
+        margin-inline: auto;
+        padding: 0rem 2rem 5rem;
+        box-sizing: border-box;
+
+        /* continues the lighter plum results area, full width */
+        border-image: linear-gradient(var(--area-bg), var(--area-bg)) fill 0 / / 0 100vmax;
+    }
+
+    .next-level-row {
+        display: flex;
         align-items: center;
-        overflow: visible;
-
-        min-height: 75vh;  
-        width: 100%;     
-        max-width: 1500px;
-        padding-bottom: 2rem;
+        gap: 1.5rem;
     }
 
+    /* -------------------- CHIPS -------------------- */
 
-	.home-title {
-		grid-area: header;
-        user-select: none;
-		color: #BA4964;
-		font-size: 100px;
-		line-height: 1.2;
-		letter-spacing: 8px;
-		display: inline-block;
-        font-weight: 700;
+    .next-level-chips {
+        position: relative;
+        flex: none;
+        width: 8rem;
+        height: 8rem;
+    }
+
+    .chip {
+        --chip: var(--rose);
+        --chip-ink: var(--cream);
+        --chip-stripe: var(--cream);
+
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 5.5rem;
+        height: 5.5rem;
+        border-radius: 50%;
+        background: var(--chip);
+        border: 3px solid var(--outline);
+        box-sizing: border-box;
+    }
+
+    /* the dashed edge stripes */
+    .chip::before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+        border: 7px dashed var(--chip-stripe);
+    }
+
+    .chip-core {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.8rem;
+        height: 2.8rem;
+        border-radius: 50%;
+        background: var(--chip);
+        border: 2px solid var(--outline);
+        color: var(--chip-ink);
+        font-size: 1.3rem;
+        line-height: 1;
+    }
+
+    .chip-plum  { --chip: var(--plum);  left: 0;      bottom: 0; }
+    .chip-cream { --chip: var(--card);  --chip-ink: var(--rose); --chip-stripe: var(--rose);
+                  left: 1.25rem; bottom: 1rem; }
+    .chip-rose  { left: 2.5rem;  bottom: 2rem; }
+
+    /* -------------------- TEXT -------------------- */
+
+    .next-level-text {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .next-level-title {
+        color: var(--cream);
         font-family: 'Barqen', sans-serif;
-		text-transform: uppercase;
-		text-shadow: 
-            -4px -4px 0 #050304,  
-             4px -4px 0 #050304,
-            -8px  8px 0 #050304,
-             8px  8px 0 #050304;
-
-		
-		justify-self: center;
-        text-align: center;
-		margin-bottom: -0.9rem;
-        margin-top: -1.5rem;
-        transform: rotate(-1deg);
-	}
-
-
-	.home-subhead {
-		grid-area: subhead;
-        color: #C0B1B5;
-        font-family: 'Barqen', sans-serif;
+        font-size: 44px;
         font-weight: 700;
-        font-size: 40px;
-        line-height: 0.85;
+        line-height: 1;
         letter-spacing: 4px;
-        display: inline-block;
-        transform: rotate(-0.5deg);
-        text-transform: lowercase;
-        justify-self: center;
-	}
-
-        @media (orientation: portrait), (max-aspect-ratio: 9/16) {
-
-		.home-title {
-			font-size: 7vh;
-			letter-spacing: 3px;
-            margin-top: -1rem;
-			text-shadow: 
-				-2px -2px 0 #050304,  
-				2px -2px 0 #050304,
-				-4px  4px 0 #050304,
-				4px  4px 0 #050304;
-		}
-
-        .home-subhead {
-			font-size: 3vh;
-            padding-left: 0.7rem;
-		}
-
+        text-transform: uppercase;
+        text-shadow: 4px 4px 0 var(--outline);
     }
 
+    .next-level-sub {
+        color: var(--muted);
+        font-size: 0.95rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+    }
 
+    /* -------------------- PATH -------------------- */
 
+    .next-level-path {
+        flex: 1;
+        min-width: 2rem;
+        height: 0;
+        border-top: 5px dotted var(--rose);
+    }
+
+    /* -------------------- SIGNPOST + BUTTON -------------------- */
+
+    .next-level-go {
+        position: relative;
+        flex: none;
+        padding-top: 4rem;
+    }
+
+    .next-level-sign {
+        position: absolute;
+        top: 0;
+        left: 1.5rem;
+        padding: 0.3rem 1rem;
+        background: var(--card);
+        color: var(--plum);
+        border: 3px solid var(--outline);
+        border-radius: 4px;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .next-level-pole {
+        position: absolute;
+        top: 2.3rem;
+        left: 4rem;
+        width: 4px;
+        height: 1.7rem;
+        background: var(--outline);
+    }
+
+    .next-level-btn {
+        --arrow: polygon(0 0, 78% 0, 100% 50%, 78% 100%, 0 100%);
+        --press: 6px;
+
+        position: relative;
+        display: block;
+        width: 18rem;
+        height: calc(5rem + var(--press));
+        text-decoration: none;
+    }
+
+    /* the solid shadow underneath */
+    .next-level-btn-base {
+        position: absolute;
+        inset: var(--press) 0 0 0;
+        background: var(--outline);
+        clip-path: var(--arrow);
+    }
+
+    /* the dark outline */
+    .next-level-btn-face {
+        position: absolute;
+        inset: 0 0 var(--press) 0;
+        background: var(--outline);
+        clip-path: var(--arrow);
+        transition: transform 0.1s ease;
+    }
+
+    /* the rose fill */
+    .next-level-btn-fill {
+        position: absolute;
+        inset: 3px 6px 3px 3px;
+        display: flex;
+        align-items: center;
+        padding-left: 1.5rem;
+        overflow: hidden;
+        background: var(--rose);
+        clip-path: var(--arrow);
+        color: var(--cream);
+        font-family: 'Barqen', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    /* the shine: the only thing that moves */
+    .next-level-btn-fill::after {
+        content: "";
+        position: absolute;
+        top: -30%;
+        bottom: -30%;
+        left: -4rem;
+        width: 2rem;
+        background: rgba(255, 255, 255, 0.4);
+        transform: skewX(-20deg);
+        animation: next-level-shine 2.8s ease-in-out infinite;
+    }
+
+    @keyframes next-level-shine {
+        0%        { left: -4rem; }
+        45%, 100% { left: 115%; }
+    }
+
+    .next-level-btn:hover .next-level-btn-face {
+        transform: translateY(3px);
+    }
+
+    .next-level-btn:active .next-level-btn-face {
+        transform: translateY(var(--press));
+    }
+
+    .next-level-btn:focus-visible {
+        outline: 2px solid var(--cream);
+        outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .next-level-btn-fill::after { animation: none; display: none; }
+    }
+
+    /* -------------------- MOBILE -------------------- */
+
+    @media (orientation: portrait), (max-aspect-ratio: 9/16) {
+        .next-level-container {
+            padding: 3rem 1rem 4rem;
+        }
+
+        .next-level-row {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .next-level-text {
+            align-items: center;
+            text-align: center;
+        }
+
+        .next-level-title {
+            font-size: 5vh;
+        }
+
+        /* path becomes vertical */
+        .next-level-path {
+            flex: none;
+            width: 0;
+            min-width: 0;
+            height: 3rem;
+            border-top: none;
+            border-left: 5px dotted var(--rose);
+        }
+
+        .next-level-btn {
+            width: 15rem;
+            height: calc(4.25rem + var(--press));
+        }
+
+        .next-level-btn-fill {
+            font-size: 1.6rem;
+        }
+    }
 </style>

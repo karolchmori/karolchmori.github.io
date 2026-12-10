@@ -1,46 +1,56 @@
 ---
-import CreditBadge from '../cards/CreditBadge.astro';
 import { creditLibrary } from '../../data/CreditsLibrary';
-import HorizontalCarousel from '../widgets/HorizontalCarousel.astro';
 import WorkCard from '../cards/WorkCard.astro';
 
 const lastCredits = [...creditLibrary]
 	.sort((a, b) => b.year - a.year)
 	.slice(0, 3);
 
-const layouts = [
-	{ drop: 1,  rot: -1.5 },
-	{ drop: 8, rot: 0 },
-	{ drop: 4,  rot: 1 },
-];
+const shown = lastCredits.length;
+const totalCredits = creditLibrary.length;
+const progress = Math.round((shown / totalCredits) * 100);
 
+const rotations = [-1.5, 0.5, 1.5];
 ---
 
 <div class="home-credits-container">
-    <span class="home-title">Recent Work</span>
-    <p class="home-subhead">Projects and collaborations.
-        <a href="/work/credits" class="btn btn-secondary">All credits</a>
-    </p>
-    <div class="credits-board">
-        {lastCredits.map((credit, i) => {
-            const l = layouts[i % layouts.length];
-            return (
-                <div class="credit-slot"
-                    style={`--drop:${l.drop}em; --rot:${l.rot}deg; --m-rot:${i % 2 === 0 ? -2.5 : 2.5}deg; --m-shift:${i % 2 === 0 ? -6 : 6}px`}>
-                    <WorkCard entry={credit} index={i}/>
-                </div>
-            );
-        })}
-    </div>
+    <div class="credits-panel">
 
-    <div class="credits-carousel">
-        <HorizontalCarousel itemSize="32vh" gap={2} navigation="buttons">
+        <div class="credits-panel-header">
+            <div class="credits-panel-icon" aria-hidden="true">♦</div>
+
+            <div class="credits-panel-titles">
+                <span class="home-title">Recent Work</span>
+                <p class="home-subhead">Projects and collaborations.
+                    <a href="/work/credits" class="btn btn-secondary">All credits</a>
+                </p>
+            </div>
+
+            <div class="credits-progress">
+                <div class="credits-progress-suits" aria-hidden="true">♠ ♥ ♣</div>
+                <div class="credits-progress-bar"
+                    role="img"
+                    aria-label={`${shown} of ${totalCredits} credits shown`}
+                    style={`--progress:${progress}%`}>
+                    <span class="credits-progress-fill"></span>
+                    <span class="credits-progress-text">{shown} / {totalCredits}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="credits-board">
             {lastCredits.map((credit, i) => (
-                <div class="credit-slot-mobile">
-                    <WorkCard entry={credit} index={i}/>
+                <div class="credit-slot" style={`--rot:${rotations[i % rotations.length]}deg`}>
+                    <div class="credit-slot-card">
+                        <WorkCard entry={credit} index={i}/>
+                    </div>
+                    <span class="credit-slot-num" aria-hidden="true">
+                        {String(i + 1).padStart(2, '0')}
+                    </span>
                 </div>
             ))}
-        </HorizontalCarousel>
+        </div>
+
     </div>
 </div>
 
@@ -48,178 +58,274 @@ const layouts = [
 <style>
 
     .home-credits-container {
-        display: grid;
-		align-content: start; 
-        grid-template-areas: 
-        "header"
-        "subhead"
-        "cards";
-        align-items: center;
-		overflow: hidden;
+        --rose: #c9476b;
+        --cream: #f4d9c6;
+        --outline: #050304;
+        --area-bg: #35232c;
+        --header-bg: #1f141a;
+        --body-bg: #43303a;
+        --line: #5a3a4a;
+        --inner-line: #6b4a55;
+        --slot-bg: #2a1a22;
+        --muted: #a38c95;
 
-        height: 75vh;
-        width: 100vw;
-        max-width: 1500px;
-        
+        width: min(100%, 1500px);
+        margin-inline: auto;
+        padding-block: 5rem 4rem; /* top room for the hanging suit tab */
+        box-sizing: border-box;
+
+        /* lighter plum "results" area, full width */
+        border-image: linear-gradient(var(--area-bg), var(--area-bg)) fill 0 / / 0 100vmax;
     }
 
+    /* -------------------- PANEL -------------------- */
 
-    .home-title {
-        grid-area: header;
-        user-select: none;
-        color: #BA4964;
-        font-size: 80px;
-        line-height: 1.1;
-        letter-spacing: 8px;
-        display: inline-block;
-        font-weight: 700;
-        font-family: 'Barqen', sans-serif;
-        text-transform: uppercase;
-        text-shadow: 
-            -3px -3px 0 #050304,  
-             3px -3px 0 #050304,
-            -6px  6px 0 #050304,
-             6px  6px 0 #050304;
-
-        align-self: left;
-        justify-self: left;
-        text-align: left;
+    .credits-panel {
+        position: relative;
+        border: 3px solid var(--outline);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--body-bg);
     }
 
-    
-    .home-subhead {
-        grid-area: subhead;
-        font-size: 21px;
-        color: #A38C95;
-		line-height: 1;
-		padding: 0;
-		margin: 0;
-        
-        margin-top: -0.6rem;
-        
+    /* Second line, inset from the outer border */
+    .credits-panel::after {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border: 2px solid var(--inner-line);
+        border-radius: 11px;
+        pointer-events: none;
+        z-index: 2;
+    }
 
-        align-self: left;
-        justify-self: left;
-
+    .credits-panel-header {
         display: flex;
         align-items: center;
-        white-space: nowrap;
-        text-align: center; 
+        gap: 1.25rem;
+        padding: 2.5rem 2.25rem 1.75rem;
+        background: var(--header-bg);
+        border-bottom: 3px solid var(--line);
+    }
+
+    .credits-panel-icon {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 50%;
+        background: #2b1b26;
+        border: 2px solid var(--rose);
+        color: var(--rose);
+        font-size: 1.8rem;
+        line-height: 1;
+    }
+
+    .credits-panel-titles {
+        flex: 1;
         min-width: 0;
     }
 
-    .btn{
-		display:inline-flex;
-		padding: 10px 15px;
-		border-radius: 15px;
-		font-size: 15px;
-		font-weight: 600;
-		text-decoration: none;
-		cursor: pointer;
+    .home-title {
+        display: block;
+        user-select: none;
+        color: #BA4964;
+        font-size: 52px;
+        line-height: 1;
+        letter-spacing: 5px;
+        font-weight: 700;
+        font-family: 'Barqen', sans-serif;
         text-transform: uppercase;
-	}
+        text-shadow:
+            -2px -2px 0 var(--outline),
+             2px -2px 0 var(--outline),
+            -4px  4px 0 var(--outline),
+             4px  4px 0 var(--outline);
+    }
+
+    .home-subhead {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 0.4rem 0 0;
+        font-size: 18px;
+        line-height: 1.2;
+        color: var(--muted);
+    }
+
+    .btn {
+        display: inline-flex;
+        padding: 6px 12px;
+        font-size: 14px;
+        text-decoration: none;
+        cursor: pointer;
+        text-transform: uppercase;
+    }
 
     .btn-secondary {
-		background: transparent;
-		color: #A38C95;
+        background: transparent;
+        color: var(--muted);
         font-weight: 400;
         text-decoration: underline;
         text-underline-offset: 6px;
-		text-align: right;
-        grid-area: link;
-	}
-
-
-
-    .credits-board {
-        grid-area: cards;
-        --slot-w: 27vh;
-        display: flex;
-        align-self: center;  
-        justify-self: center;
-        flex-direction: row;
-        gap: 30px; 
-        
     }
 
-    .credits-carousel {
-        display: none;
+    /* -------------------- PROGRESS -------------------- */
+
+    .credits-progress {
+        flex: none;
+        width: clamp(240px, 30%, 400px);
+    }
+
+    .credits-progress-suits {
+        text-align: right;
+        margin-bottom: 0.4rem;
+        color: var(--inner-line);
+        font-size: 1rem;
+        letter-spacing: 0.4em;
+    }
+
+    .credits-progress-bar {
+        position: relative;
+        height: 2.1rem;
+        background: #2b1b26;
+        border: 2px solid var(--outline);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .credits-progress-fill {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: var(--progress);
+        background: linear-gradient(to bottom, #d2647c, #b84a63);
+    }
+
+    .credits-progress-text {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--cream);
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        line-height: 1;
+    }
+
+    /* -------------------- SLOTS -------------------- */
+
+    .credits-board {
+        --slot-w: 27vh;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        padding: 2rem 2rem 2.75rem;
     }
 
     .credit-slot {
         position: relative;
         flex: none;
         width: var(--slot-w);
-        margin-top: var(--drop);
-        transform-origin: 50% calc(0px - var(--drop));
-        transform: rotate(var(--rot));
+        padding: 1.25rem;
+        box-sizing: content-box;
+        background: var(--slot-bg);
+        border: 2px solid var(--line);
+        border-radius: 12px;
     }
 
+    .credit-slot-card {
+        transform: rotate(var(--rot));
+        transition: transform 0.2s ease;
+    }
+
+    .credit-slot:hover .credit-slot-card {
+        transform: translateY(-6px) rotate(0deg);
+    }
+
+    .credit-slot-num {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translate(-50%, 50%);
+        padding: 0 0.6rem;
+        background: var(--body-bg);
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        color: #c9b3bb;
+        font-size: 0.9rem;
+        letter-spacing: 0.15em;
+        line-height: 1.4;
+    }
+
+    /* -------------------- MOBILE -------------------- */
 
     @media (orientation: portrait), (max-aspect-ratio: 9/16) {
         .home-credits-container {
-			height: auto;
-            grid-template-columns: 1fr;
-            grid-template-rows: auto auto auto;
-            grid-template-areas:
-                "header"
-                "subhead"
-                "badges";
-            row-gap: 1rem;
-            align-items: center;
-		}
+            padding: 4rem 0.75rem 3rem;
+        }
 
-		.home-title {
-			font-size: 6vh;
-			letter-spacing: 3px;
-			text-shadow: 
-				-2px -2px 0 #050304,  
-				2px -2px 0 #050304,
-				-4px  4px 0 #050304,
-				4px  4px 0 #050304;
-		}
+        .credits-panel::after {
+            inset: 5px;
+        }
+
+        .credits-panel-header {
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            padding: 1.25rem 1rem 1rem;
+        }
+
+        .credits-panel-icon {
+            width: 2.75rem;
+            height: 2.75rem;
+            font-size: 1.2rem;
+        }
+
+        .home-title {
+            font-size: 6vh;
+            letter-spacing: 3px;
+        }
 
         .home-subhead {
-			font-size: 18px;
-            margin-top: -2rem;
-			margin-bottom: 0;
-            padding-left: 0.7rem;
-            display: flex;
-            flex-direction: row; 
-            align-items: center;
-            justify-self: center; 
-		}
-
-        .btn{
-            padding: 15px 15px;
+            font-size: 15px;
         }
 
+        .credits-progress {
+            width: 100%;
+        }
 
-		.credits-board {
+        .credits-progress-suits {
             display: none;
         }
 
-        .credits-carousel {
-            display: block;
-            grid-area: badges;
-            width: 100vw;
-            min-width: 0; /* lets the grid child shrink so the carousel can scroll */
+        .credits-board {
+            gap: 0.5rem;
+            padding: 1.25rem 0.6rem 2rem;
         }
 
-        .credit-slot-mobile :global(.credit-card-clip) {
-            display: none;
+        .credit-slot {
+            flex: 1 1 0;
+            width: auto;
+            min-width: 0;
+            padding: 0.4rem;
+            box-sizing: border-box;
+            border-radius: 8px;
         }
 
+        .credit-slot-card {
+            transform: rotate(calc(var(--rot) * 0.6));
+        }
+
+        .credit-slot-num {
+            font-size: 0.7rem;
+            padding: 0 0.35rem;
+        }
 
         .credit-slot :global(.credit-card-clip) {
             display: none;
         }
-
-		.credit-slot::before, .credit-slot::after {
-			display: none;
-		}
-
     }
-
 
 </style>
