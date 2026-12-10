@@ -1,0 +1,122 @@
+---
+---
+
+<section class="home-intersection" aria-label="Continue to another section">
+    <div class="home-intersection-tab" aria-hidden="true">♠ ♥ ♣ ♦</div>
+
+    <div class="home-intersection-container">
+        <a href="/about-me" class="home-aboutme-btn">
+            About me
+            <span class="home-intersection-badge" aria-hidden="true">!</span>
+        </a>
+        <a href="/blog" class="home-blog-btn">
+            Blog
+            <span class="home-intersection-badge" aria-hidden="true">!</span>
+        </a>
+    </div>
+</section>
+
+<style>
+    .home-intersection {
+        --rose: #c9476b;
+        --rose-btn: #c5566f;
+        --cream: #f4d9c6;
+        --plum: #2b1b26;
+        --plum-text: #6b4a55;
+        --tray: #0d070b;
+        --badge: #d9363e;
+
+        position: relative;
+        padding: 3.5rem 1rem 2rem;
+
+        /* full-width tray + rose top line, without changing the element's width */
+        border-image: linear-gradient(
+            to bottom,
+            var(--rose) 0 3px,
+            var(--tray) 3px
+        ) fill 0 / / 0 100vmax;
+    }
+
+
+    /* The tab on top of the tray */
+    .home-intersection-tab {
+        position: absolute;
+        top: 1.5px; /* middle of the 3px line */
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 0.25rem 2.5rem 0.2rem;
+        padding-right: calc(2.5rem - 0.4em);
+        background: var(--rose);
+        color: var(--cream);
+        font-size: 2rem;
+        letter-spacing: 0.4em;
+        line-height: 1.1;
+        border-radius: 8px 8px 0 0;
+    }
+
+    /* The toggle */
+    .home-intersection-container {
+        display: flex;
+        width: min(90%, 1400px);
+        margin-inline: auto;
+        padding: 3px;
+        background: var(--plum);
+        border-radius: 8px;
+        box-shadow: 0 0 0 1px rgba(244, 217, 198, 0.15);
+    }
+
+    .home-intersection-container a {
+        position: relative;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.9rem 1rem;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 1.4rem;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        transition: filter 0.15s ease;
+    }
+
+    .home-aboutme-btn {
+        color: var(--cream);
+        background: var(--rose-btn);
+        border-radius: 6px 0 0 6px;
+    }
+
+    .home-blog-btn {
+        color: var(--plum-text);
+        background: var(--cream);
+        border-radius: 0 6px 6px 0;
+        border-left: 2px solid var(--plum);
+    }
+
+    .home-intersection-container a:hover {
+        filter: brightness(1.1);
+    }
+
+    .home-intersection-container a:focus-visible {
+        outline: 2px solid var(--cream);
+        outline-offset: 3px;
+    }
+
+    /* Red "!" badges, like the game UI */
+    .home-intersection-badge {
+        position: absolute;
+        top: -9px;
+        right: 12px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--badge);
+        color: #fff;
+        font-size: 0.75rem;
+        line-height: 18px;
+        text-align: center;
+        letter-spacing: 0;
+        box-shadow: 0 0 0 2px var(--plum);
+    }
+</style>

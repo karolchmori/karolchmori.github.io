@@ -2,16 +2,16 @@
 import CreditBadge from '../cards/CreditBadge.astro';
 import { creditLibrary } from '../../data/CreditsLibrary';
 import HorizontalCarousel from '../widgets/HorizontalCarousel.astro';
-
+import WorkCard from '../cards/WorkCard.astro';
 
 const lastCredits = [...creditLibrary]
 	.sort((a, b) => b.year - a.year)
 	.slice(0, 3);
 
 const layouts = [
-	{ drop: 7,  rot: -1.5 },
-	{ drop: 17, rot: 0 },
-	{ drop: 12,  rot: 1 },
+	{ drop: 1,  rot: -1.5 },
+	{ drop: 8, rot: 0 },
+	{ drop: 4,  rot: 1 },
 ];
 
 ---
@@ -27,7 +27,7 @@ const layouts = [
             return (
                 <div class="credit-slot"
                     style={`--drop:${l.drop}em; --rot:${l.rot}deg; --m-rot:${i % 2 === 0 ? -2.5 : 2.5}deg; --m-shift:${i % 2 === 0 ? -6 : 6}px`}>
-                    <CreditBadge entry={credit} index={i}/>
+                    <WorkCard entry={credit} index={i}/>
                 </div>
             );
         })}
@@ -37,7 +37,7 @@ const layouts = [
         <HorizontalCarousel itemSize="32vh" gap={2} navigation="buttons">
             {lastCredits.map((credit, i) => (
                 <div class="credit-slot-mobile">
-                    <CreditBadge entry={credit} index={i}/>
+                    <WorkCard entry={credit} index={i}/>
                 </div>
             ))}
         </HorizontalCarousel>
@@ -49,16 +49,18 @@ const layouts = [
 
     .home-credits-container {
         display: grid;
-        grid-template-columns: 1fr 1.8fr;
-        grid-template-rows: 1fr 1fr;
+		align-content: start; 
         grid-template-areas: 
-        "header badges"
-        "subhead badges";
+        "header"
+        "subhead"
+        "cards";
         align-items: center;
-        overflow: visible;
+		overflow: hidden;
+
         height: 75vh;
         width: 100vw;
         max-width: 1500px;
+        
     }
 
 
@@ -79,8 +81,8 @@ const layouts = [
             -6px  6px 0 #050304,
              6px  6px 0 #050304;
 
-        align-self: end;
-        justify-self: center;
+        align-self: left;
+        justify-self: left;
         text-align: left;
     }
 
@@ -96,13 +98,13 @@ const layouts = [
         margin-top: -0.6rem;
         
 
-        align-self: start;
+        align-self: left;
         justify-self: left;
 
         display: flex;
         align-items: center;
         white-space: nowrap;
-        text-align: left; 
+        text-align: center; 
         min-width: 0;
     }
 
@@ -130,11 +132,11 @@ const layouts = [
 
 
     .credits-board {
-        grid-area: badges;
+        grid-area: cards;
         --slot-w: 27vh;
         display: flex;
-        align-self: start;  
-        justify-self: start;
+        align-self: center;  
+        justify-self: center;
         flex-direction: row;
         gap: 30px; 
         
@@ -151,57 +153,6 @@ const layouts = [
         margin-top: var(--drop);
         transform-origin: 50% calc(0px - var(--drop));
         transform: rotate(var(--rot));
-    }
-
-
-    .credit-slot::before,
-    .credit-slot::after {
-        content: "";
-        position: absolute;
-        bottom: 100%;
-        left: 46.5%;
-        width: 2.1vh;
-        height: var(--drop);
-        border-radius: 2px;
-        border: 1px solid rgba(0, 0, 0, 0.25);
- 
-        background:
-            /* woven texture: a thin dark line every 8px */
-            repeating-linear-gradient(
-                to bottom,
-                rgba(0, 0, 0, 0.28) 0px,
-                rgba(0, 0, 0, 0.28) 1px,
-                transparent 1px,
-                transparent 8px
-            ),
-            /* soft edge shading so it reads as a flat strap */
-            linear-gradient(
-                to right,
-                rgba(0, 0, 0, 0.25) 0%,
-                transparent 18%,
-                transparent 82%,
-                rgba(0, 0, 0, 0.25) 100%
-            ),
-            /* base color */
-            var(--strap-color);
- 
-        /* fade the top out */
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
-        mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
-    }
-    
-    .credit-slot::before {
-        --strap-color: #3c383c;
-        z-index: -1;
-    }
- 
-    /* shorter strap, tilted outward from the same point, sits in front of the straight one */
-    .credit-slot::after {
-        --strap-color: #2a2629;
-        transform-origin: 50% 100%;
-        transform: rotate(7deg);
-        z-index: -2;
-        opacity: 100%;
     }
 
 

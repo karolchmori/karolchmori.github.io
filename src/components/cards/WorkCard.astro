@@ -9,9 +9,10 @@ interface Props {
     entry?: CreditEntry ;
     index?: number;
     sleevePadding?: string;
+    variant?: 'full' | 'mini';
 }
 
-const { entry, index = 0, sleevePadding='2cqi' } = Astro.props;
+const { entry, index = 0, sleevePadding='2cqi', variant = 'full'  } = Astro.props;
 
 const numId       = entry?.id           ?? null;
 const title       = entry?.title        ?? "";
@@ -32,21 +33,21 @@ const posterMargin = entry?.posterMargin ?? '10cqi';
     data-flipped="false"
     style={`--poster-margin: ${posterMargin}; --sleeve-padding: ${sleevePadding}; --type-color: ${typeColor}`}
 >
-    <span class="credit-card-clip" aria-hidden="true"></span>
 
-    <div class="credit-card-sleeve">
-        <div class="credit-card-content">
-            {poster && 
-                <div class="credit-card-poster" >
+    <div class="work-card-content">
+
+
+        <div class="work-card-information">
+            <div class="work-card-poster" >
+                {poster && 
                     <img src={poster} alt={title} loading="lazy" />
-                </div>
+                }
+            </div>
             
-            }
-
-            <div class="credit-card-header">
-                <span class="credit-card-studio">{studio}</span>
-                <i class="credit-card-slot" aria-hidden="true"></i>
-                <span class="credit-card-role">{role}</span>
+        
+            <div class="work-card-header">
+                <span class="work-card-studio">{studio}</span>
+                <span class="work-card-role">{role}</span>
             </div>
 
         </div>
@@ -58,7 +59,7 @@ const posterMargin = entry?.posterMargin ?? '10cqi';
 <style>
 
     .work-card {
-        --card-bg: var(--credit-card-bg);
+        --card-bg: #342529;
         --card-pink: var(--credit-card-pink);
         --card-black: var(--credit-card-black);
         --card-white: var(--credit-card-white);
@@ -67,200 +68,49 @@ const posterMargin = entry?.posterMargin ?? '10cqi';
 
         position: relative;  
         width: 100%;
-        height: 100%;
         overflow: visible;
+        border-radius: 16px;
         transform-style: preserve-3d;
         box-sizing: border-box;
         container-type: inline-size;
-        container-name: credit-card;        
+        container-name: credit-card;
     }
 
-    .work-card span {
-        font-size: 6cqi;
-        margin-top: 2cqi;
-        line-height: 1;
-        font-family: 'Barqen', sans-serif;
-        letter-spacing: 1px;
-    }
-
-    .credit-card-sleeve {
+    .work-card-content {
         position: relative;
-        padding: var(--sleeve-padding);
-        border-radius: 2cqi;
-        background: rgb(235 235 240 / 0.10);
+        aspect-ratio: 2 / 3;
+        box-sizing: border-box;
+        border-radius: 1cqi;
+        padding: 4cqi;
+        overflow: hidden;
+        cursor: pointer;
+        user-select: none;
+
+        background: rgba(240, 235, 240, 0.1);
         border: 1.5px solid rgb(235 235 240 / 0.25);
         box-shadow: 0 10px 18px rgb(0 0 0 / 0.35);
-        box-sizing: border-box;
-
     }
 
-    /* glare streaks across the plastic */
-    .credit-card-sleeve::before,
-    .credit-card-sleeve::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 3;
-        pointer-events: none;
-        border-radius: inherit;
-    }
- 
-    .credit-card-sleeve::before {
-        background: rgb(255 255 255 / 0.07);
-        clip-path: polygon(27% 0, 55% 0, 1% 92%, 1% 72%);
-    }
- 
-    .credit-card-sleeve::after {
-        background: rgb(255 255 255 / 0.02);
-        clip-path: polygon(64% 0, 73% 0, 0 100%, 0 94%);
-    }
-
-    .credit-card-content {
-        position: relative;  
-        aspect-ratio: 2 / 3;
-        border-radius: 3cqi;
-        background: #17140f;
-        border: 1px solid rgb(255 255 255 / 0.14);
+    .work-card-information {
+        position: relative; 
+        height: 96.5%;
         overflow: hidden;
-        box-shadow: 0 10px 18px rgb(0 0 0 / 0.35);
-
+        border: 2.8cqi solid color-mix(in srgb, var(--type-color) 95%, transparent);
+        border-radius: 1cqi;
     }
-
-    /* ---------- THE CLIP ----------
-   ::before = top rectangle where the straps enter
-   ::after  = short neck + body that widens toward the bottom      */
-    .credit-card-clip {
-        /* all shades are derived from --clip-color */
-        --clip-light: color-mix(in srgb, var(--clip-color), white 35%);
-        --clip-dark:  color-mix(in srgb, var(--clip-color), black 30%);
-        --clip-edge:  color-mix(in srgb, var(--clip-color), black 45%);
-        --clip-slit:  color-mix(in srgb, var(--clip-color), black 60%);
-        --clip-shade: linear-gradient(
-            to right,
-            var(--clip-dark) 0%,
-            var(--clip-light) 22%,
-            var(--clip-color) 65%,
-            var(--clip-dark) 100%
-        );
-
-        position: absolute;
-        z-index: 4;
-        top: -17cqi;
-        left: 50%;
-        width: 12cqi;
-        height: 28.5cqi;
-        transform: translateX(-50%);
-        pointer-events: none;
-
-        /* thin outline that follows the shape, then the soft drop shadow */
-        filter:
-            drop-shadow(0 0 0.2cqi var(--clip-edge))
-            drop-shadow(0 0.6cqi 0.9cqi rgb(0 0 0 / 0.35));
-    }
-
-    /* top rectangle */
-    .credit-card-clip::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 50%;
-        width: 12cqi;
-        height: 9.5cqi;
-        transform: translateX(-50%);
-        border-radius: 0.8cqi;
-        background:
-            linear-gradient(var(--clip-slit) 0 0) 50% 0 / 70% 0.9cqi no-repeat,
-            var(--clip-shade);
-    }
-
-    /* neck + body */
-    .credit-card-clip::after {
-        content: "";
-        position: absolute;
-        top: 9cqi;
-        left: 0;
-        width: 100%;
-        height: 16cqi;
-        background: var(--clip-shade);
-        clip-path: polygon(
-            32% 0, 68% 0,
-            79% 19%,
-            99% 92%,
-            95% 100%,
-            5% 100%,
-            1% 92%,
-            21% 19%
-        );
-    }
- 
 
     
-    .credit-card-header {
-        position: relative;
-        z-index: 1;
-        flex: none;
-        box-sizing: border-box;
-        min-height: 17cqi; 
-
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 20cqi minmax(0, 1fr);
-        column-gap: 3cqi;
-        align-items: center;
-
-        padding: 4cqi 3cqi 3cqi;
-        box-shadow: 0 5px 5px #00000046;
-        background: color-mix(in srgb, var(--type-color), rgb(85, 7, 55) 10%);
-        color: #ECE5D4;
-    }
-
-    .credit-card-meta {
-        display: flex;
-        justify-content: space-between;
-        width: 100%;
-    }
-
-    .credit-card-slot {
-        width: 20cqi;
-        height: 5cqi;
-        border-radius: 999px;
-        background: #17140f;
-        margin-top: -4cqi;
-    }
-
-    /* -------------------- TITLE -------------------- */
-
-    .credit-card-header .credit-card-studio,
-    .credit-card-header .credit-card-role {
-        margin-top: 0; 
-        font-size: 4.5cqi;
-        line-height: 1.05;
-        text-wrap: balance; 
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-    }
-
-    .credit-card-header .credit-card-studio {
-        grid-column: 1;
-        justify-self: start;
-        text-align: left;
-    }
-
-    .credit-card-header .credit-card-role {
-        grid-column: 3;
-        justify-self: end;
-        text-align: right;
-    }
 
 
     /* -------------------- POSTER -------------------- */
     
-    .credit-card-poster {
+    .work-card-poster {
         position: absolute;
-        padding-top: var(--poster-margin);
+        --padding-top: var(--poster-margin);
         z-index: 0;
     }
 
-    .credit-card-poster::after {
+    .work-card-poster::after {
         content: "";
         position: absolute;
         inset: 0;
@@ -271,79 +121,14 @@ const posterMargin = entry?.posterMargin ?? '10cqi';
             
     }
 
-    .credit-card-poster img {
+    .work-card-poster img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center;
         display: block;
-        
+        border-radius: 0;
     }
 
     
 </style>
-
-<!--
-
-    .credit-slot {
-        position: relative;
-        flex: none;
-        width: var(--slot-w);
-        margin-top: var(--drop);
-        transform-origin: 50% calc(0px - var(--drop));
-        transform: rotate(var(--rot));
-    }
-
-
-    .credit-slot::before,
-    .credit-slot::after {
-        content: "";
-        position: absolute;
-        bottom: 100%;
-        left: 46.5%;
-        width: 2.1vh;
-        height: var(--drop);
-        border-radius: 2px;
-        border: 1px solid rgba(0, 0, 0, 0.25);
- 
-        background:
-            /* woven texture: a thin dark line every 8px */
-            repeating-linear-gradient(
-                to bottom,
-                rgba(0, 0, 0, 0.28) 0px,
-                rgba(0, 0, 0, 0.28) 1px,
-                transparent 1px,
-                transparent 8px
-            ),
-            /* soft edge shading so it reads as a flat strap */
-            linear-gradient(
-                to right,
-                rgba(0, 0, 0, 0.25) 0%,
-                transparent 18%,
-                transparent 82%,
-                rgba(0, 0, 0, 0.25) 100%
-            ),
-            /* base color */
-            var(--strap-color);
- 
-        /* fade the top out */
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
-        mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
-    }
-    
-    .credit-slot::before {
-        --strap-color: #3c383c;
-        z-index: -1;
-    }
- 
-    /* shorter strap, tilted outward from the same point, sits in front of the straight one */
-    .credit-slot::after {
-        --strap-color: #2a2629;
-        transform-origin: 50% 100%;
-        transform: rotate(7deg);
-        z-index: -2;
-        opacity: 100%;
-    }
-
--->
 

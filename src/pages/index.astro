@@ -18,6 +18,8 @@ import HomeCredits from '../components/pages/home-credits.astro';
 import HomeFooter from '../components/pages/home-footer.astro';
 import VideoModal from '../components/widgets/VideoModal.astro';
 
+import HomeIntersection from '../components/pages/home-intersection.astro';
+
 ---
 
 <!doctype html>
@@ -44,7 +46,7 @@ import VideoModal from '../components/widgets/VideoModal.astro';
 							<HomePortfolio/>
 						</section>
 						<section class="home-blog">
-							<HomeBlog/>
+							<HomeIntersection/>
 						</section>
 						<section class="home-credits">
 							<HomeCredits/>
@@ -162,7 +164,7 @@ import VideoModal from '../components/widgets/VideoModal.astro';
 	.rest {
 		position: relative;
 		z-index: 2;
-		background-image: url('../assets/BG/BG_MainHome_High_Sections_v02.jpg');
+		background-image: url('../assets/BG/BG_MainHome_High_Sections_v03.jpg');
 		background-repeat: no-repeat;
 		background-size: cover;
 		background-position: top center;
@@ -187,6 +189,7 @@ import VideoModal from '../components/widgets/VideoModal.astro';
 		display: flex;
 		align-items: center;
 		flex-direction: column;
+		margin-top: 6vh;
 	}
 
 
