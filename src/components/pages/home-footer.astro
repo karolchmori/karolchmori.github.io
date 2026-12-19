@@ -17,8 +17,8 @@ const { href = '/contact' } = Astro.props;
         </div>
 
         <div class="next-level-text">
-            <span class="next-level-title">Level cleared</span>
-            <span class="next-level-sub">All chips collected</span>
+            <span class="next-level-title">Level</span>
+            <span class="next-level-title">Cleared</span>
         </div>
 
         <div class="next-level-path" aria-hidden="true"></div>
@@ -49,7 +49,7 @@ const { href = '/contact' } = Astro.props;
         --area-bg: #35232c;
         --muted: #a38c95;
 
-        width: min(100%, 1500px);
+        width: min(100%, 800px);
         margin-inline: auto;
         padding: 0rem 2rem 5rem;
         box-sizing: border-box;
@@ -273,41 +273,13 @@ const { href = '/contact' } = Astro.props;
     /* -------------------- MOBILE -------------------- */
 
     @media (orientation: portrait), (max-aspect-ratio: 9/16) {
-        .next-level-container {
-            padding: 3rem 1rem 4rem;
-        }
-
-        .next-level-row {
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .next-level-text {
-            align-items: center;
-            text-align: center;
+        .next-level-chips{
+            display: none;
         }
 
         .next-level-title {
-            font-size: 5vh;
+            font-size: 3vh;
         }
 
-        /* path becomes vertical */
-        .next-level-path {
-            flex: none;
-            width: 0;
-            min-width: 0;
-            height: 3rem;
-            border-top: none;
-            border-left: 5px dotted var(--rose);
-        }
-
-        .next-level-btn {
-            width: 15rem;
-            height: calc(4.25rem + var(--press));
-        }
-
-        .next-level-btn-fill {
-            font-size: 1.6rem;
-        }
     }
 </style>

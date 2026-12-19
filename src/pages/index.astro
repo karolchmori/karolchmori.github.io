@@ -164,7 +164,7 @@ import HomeIntersection from '../components/pages/home-intersection.astro';
 	.rest {
 		position: relative;
 		z-index: 2;
-		background-image: url('../assets/BG/BG_MainHome_High_Sections_v03.jpg');
+		background-image: url('../assets/BG/BG_MainHome_High_Sections_v04.jpg');
 		background-repeat: no-repeat;
 		background-size: cover;
 		background-position: top center;
@@ -179,7 +179,7 @@ import HomeIntersection from '../components/pages/home-intersection.astro';
 		display: flex;
         align-items: center;
         justify-content: center;
-		margin-bottom: 6vh;
+		margin-bottom: 2vh;
 	}
 
 	.home-credits {
@@ -187,6 +187,7 @@ import HomeIntersection from '../components/pages/home-intersection.astro';
 		display: flex;
 		align-items: center;
 		flex-direction: column;
+		
 	}
 
 
@@ -217,46 +218,10 @@ import HomeIntersection from '../components/pages/home-intersection.astro';
 	}
 
 
-	.home-blog-container {
-		background-color: #0e080a8c;
-		padding: 28px 40px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 90px;
-		flex-wrap: wrap;
+	.home-blog {
+		padding-bottom: 1rem;
 	}
 	
-
-	.home-blog-text {
-		margin: 0;
-		font-size: 19px;
-		font-weight: 300;
-		color: #C0B1B5;
-		text-align: center;
-	}
-
-	.home-blog-btn {
-		background-color: #BA4964;
-		color: #ece5d4;
-		border: none;
-		padding: 8px 30px;
-		border-radius: 6px;
-		font-size: 16px;
-		font-weight: 500;
-		letter-spacing: 0.5px;
-		text-decoration: none;
-		cursor: pointer;
-		white-space: nowrap;
-	}
-
-	.home-blog-btn:hover {
-		opacity: 0.9;
-	}
-
-
-
-
 
 	/* -------------------------------------------------------------- */ 
 	/* ------------------- PHONE MODIFICATIONS ---------------------- */ 
@@ -271,6 +236,10 @@ import HomeIntersection from '../components/pages/home-intersection.astro';
 		
 		.home-hero::before {
 			filter: blur(1.6px) brightness(0.7);
+		}
+
+		.home-portfolio {
+			margin-bottom: 0vh;
 		}
 
 		.rest {

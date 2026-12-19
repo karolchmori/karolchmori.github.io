@@ -6,53 +6,102 @@
         <a href="/about-me" class="home-aboutme-btn">About me</a>
         <a href="/blog" class="home-blog-btn">
             Blog
-            <span class="home-intersection-badge" aria-hidden="true">!</span>
+            <span class="home-intersection-badge" aria-hidden="true"/>
         </a>
+        <span class="home-intersection-hand">
+            <small>Your hand</small>
+            <span class="home-intersection-name">Flush</span>
+        </span>
+        
     </div>
-
-    <div class="home-intersection-tab" aria-hidden="true">♠ ♥ ♣ ♦</div>
 </section>
 
 <style>
     .home-intersection {
-        --rose: #c9476b;
-        --rose-btn: #c5566f;
+        --rose: #BA4964;
+        --rose-btn: #C4566F;
         --cream: #f4d9c6;
         --plum-text: #6b4a55;
         --outline: #050304;
-        --tray-top: #0d070b;
-        --tray-bottom: #160d12;
+        --tray-top: #0d070bb9;
+        --tray-bottom: #160d12b4;
         --ledge: #24161d;
         --badge: #d9363e;
 
         /* bottom edge: 3px rose + 14px ledge + 3px dark line */
-        --edge: 20px;
+        --edge: 5px;
 
         position: relative;
         z-index: 1; /* lets the tab hang over the next section */
-        padding: 3.25rem 1rem calc(3rem + var(--edge));
-
-        /* full-width tray: rose line, gradient, then the layered bottom edge */
-        border-image: linear-gradient(
+        padding: 1rem 0rem;
+        border-top: 3px solid var(--rose);
+        border-bottom: 3px solid var(--rose);
+        background: linear-gradient(
             to bottom,
-            var(--rose) 0 3px,
-            var(--tray-top) 3px,
-            var(--tray-bottom) calc(100% - var(--edge)),
-            var(--rose) calc(100% - var(--edge)) calc(100% - 17px),
-            var(--ledge) calc(100% - 17px) calc(100% - 3px),
-            var(--outline) calc(100% - 3px)
-        ) fill 0 / / 0 100vmax;
+            transparent 0%,
+            var(--tray-top) 10%,
+            var(--tray-bottom) 90%,
+            transparent 100%
+        );
+        
+ 
+    }
+
+    .home-intersection-hand {
+        display: flex;
+        grid-area: hand;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        text-transform: uppercase;
+        gap: 1rem;
+        justify-self: end;
+    }
+
+    .home-intersection-hand small {
+        font-size: 0.65rem;
+        letter-spacing: 0.35em;
+        color: #b99aa6;
+    }
+
+    .home-intersection-name {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: var(--rose-btn);
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-shadow: 2px 2px 0 var(--outline);
+    }
+
+    /* suits with a short rose line outside each one */
+    .home-intersection-name::before,
+    .home-intersection-name::after {
+        content: "♠";
+        font-size: 1rem;
+        color: var(--cream);
+        text-shadow: none;
+        padding-left: 2.8rem;
+        background: linear-gradient(var(--rose-btn) 0 0) left center / 2rem 2px no-repeat;
+    }
+
+    .home-intersection-name::after {
+        content: "♦";
+        padding: 0 2.8rem 0 0;
+        background-position: right center;
     }
 
     /* The toggle */
     .home-intersection-container {
-        display: flex;
-        width: min(90%, 1400px);
+        display: grid;
+        grid-template-columns: 11rem 11rem 1fr;
+        grid-template-areas: "about blog hand";
+
+        width: min(90%, 1500px);
         margin-inline: auto;
         padding: 3px;
-        background: var(--outline);
-        border-radius: 8px;
-        box-shadow: 0 0 0 1px rgba(244, 217, 198, 0.12);
+        gap: 1rem;
     }
 
     .home-intersection-container a {
@@ -64,25 +113,27 @@
         padding: 0.9rem 1rem;
         text-decoration: none;
         text-transform: uppercase;
-        font-size: 1.4rem;
+        font-size: 1.2rem;
         line-height: 1;
         font-weight: 700;
-        letter-spacing: 0.15em;
+        letter-spacing: 0.1em;
         transition: filter 0.15s ease;
     }
 
+    .home-aboutme-btn, .home-blog-btn {
+        color: var(--plum-text);
+        background: #d9bfae; 
+        border-radius: var(--edge);
+    }
+
     .home-aboutme-btn {
-        color: var(--cream);
-        background: var(--rose-btn);
-        border-radius: 6px 0 0 6px;
+        grid-area: about;
     }
 
     .home-blog-btn {
-        color: var(--plum-text);
-        background: var(--cream);
-        border-radius: 0 6px 6px 0;
-        border-left: 2px solid var(--outline);
+        grid-area: blog;
     }
+
 
     .home-intersection-container a:hover {
         filter: brightness(1.1);
@@ -110,22 +161,36 @@
         box-shadow: 0 0 0 2px var(--outline);
     }
 
-    /* The suit tab, hanging from the bottom rose line */
-    .home-intersection-tab {
-        position: absolute;
-        top: calc(100% - var(--edge));
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 0.3rem 2.25rem 0.35rem;
-        padding-right: calc(2.25rem - 0.4em);
-        background: var(--rose);
-        color: var(--cream);
-        font-size: 1.75rem;
-        letter-spacing: 0.4em;
-        line-height: 1.1;
-        white-space: nowrap;
-        border: 3px solid var(--outline);
-        border-top: none;
-        border-radius: 0 0 8px 8px;
+
+    @media (orientation: portrait), (max-aspect-ratio: 9/16) {
+        .home-intersection-hand {
+            display: none;
+        }
+
+        /*
+        .home-intersection {
+            border-top: 0px;
+            border-bottom: 0px;
+        }
+            */
+
+        .home-intersection-container {
+            gap: 0rem;
+            grid-template-columns: auto;
+            grid-template-areas: "about blog";
+        }
+
+
+        .home-aboutme-btn {
+            
+            border-radius: var(--edge) 0 0 var(--edge);
+        }
+
+        .home-blog-btn {
+            color: var(--cream);
+            background: var(--rose-btn);
+            border-radius: 0 var(--edge) var(--edge) 0;
+        }
     }
+
 </style>
