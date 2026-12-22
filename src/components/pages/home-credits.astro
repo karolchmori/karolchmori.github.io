@@ -64,13 +64,17 @@ const rotations = [0, 0, 0];
         --rose: #c9476b;
         --cream: #f4d9c6;
         --outline: #050304;
-        --area-bg: #35232c;
+        
         --header-bg: #1f141a;
         --body-bg: #43303a;
         --line: #5a3a4a;
         --inner-line: #6b4a55;
         --slot-bg: #2a1a22;
         --muted: #a38c95;
+
+
+
+        --area-bg: #b84a63;
 
         
         width: min(100%, 1400px);
@@ -81,7 +85,7 @@ const rotations = [0, 0, 0];
         /* lighter plum "results" area, full width */
         border-image: linear-gradient(var(--area-bg), var(--area-bg)) fill 0 / / 0 100vmax;
         position: relative; 
-        padding-block: 4rem 0rem; 
+        padding-block: 4rem 4rem; 
         
     }
 
@@ -107,7 +111,7 @@ const rotations = [0, 0, 0];
 
     .archive-tab {
         position: absolute;
-        top: -1.2rem; 
+        top: -3.8rem; 
         left: 50%;
         transform: translateX(-50%);
         z-index: 1;
@@ -120,11 +124,10 @@ const rotations = [0, 0, 0];
         padding: 0 2rem;
         box-sizing: border-box;
 
-        background: linear-gradient(to bottom, #d2647c, #b84a63);
+        background: #b84a63;
         border: 3px solid var(--outline);
-        border-top: none;
-        border-radius: 0 0 16px 16px;
-        box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+        border-bottom: none;
+        border-radius: 16px 16px 0 0 ;
 
         color: var(--cream);
         font-size: 1.6rem;
@@ -319,7 +322,7 @@ const rotations = [0, 0, 0];
 
     @media (orientation: portrait), (max-aspect-ratio: 9/16) {
         .home-credits-container {
-            padding: 4rem 0.75rem 3rem;
+            padding: 2rem 0.75rem;
         }
 
         .home-credits-container::before { top: 0.6rem; }
@@ -327,10 +330,11 @@ const rotations = [0, 0, 0];
 
         .archive-tab {
             width: min(70%, 260px);
+            top: -2.5rem; 
             height: 2.5rem;
-            padding: 0 1.25rem;
+            padding: 0rem 2rem;
             font-size: 1.2rem;
-            border-radius: 0 0 12px 12px;
+            border-radius: 12px 12px 0 0 ;
         }
 
         .credits-panel::after {
