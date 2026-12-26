@@ -1,6 +1,7 @@
 ---
 import { creditLibrary } from '../../data/CreditsLibrary';
 import WorkCard from '../cards/WorkCard.astro';
+import Icon from '../widgets/Icon.astro';
 
 const lastCredits = [...creditLibrary]
 	.sort((a, b) => b.year - a.year)
@@ -14,9 +15,22 @@ const rotations = [0, 0, 0];
 ---
 
 <div class="home-credits-container">
-    <div class="archive-tab" aria-hidden="true">
-        <span>♠</span><span>♥</span><span>♣</span><span>♦</span>
+    <div class="backdrop" aria-hidden="true">
+        <div class="stage">
+            <i class="suit left"><Icon name="spade" size="100%" /></i>
+            <i class="suit left small"><Icon name="heart" size="100%" /></i>
+            <i class="suit right"><Icon name="club" size="100%" /></i>
+            <i class="suit right small"><Icon name="diamond" size="100%" /></i>
+        </div>
     </div>
+
+    <div class="archive-tab" aria-hidden="true">
+        <Icon name="spade" size="1.4em" />
+        <Icon name="heart" size="1.4em" />
+        <Icon name="club" size="1.4em" />
+        <Icon name="diamond" size="1.4em" />
+    </div>
+
     <div class="credits-panel">
 
         <div class="credits-panel-header">
@@ -62,59 +76,99 @@ const rotations = [0, 0, 0];
 
     .home-credits-container {
         --rose: #c9476b;
-        --cream: #f4d9c6;
+        --cream: #c9a9b5;
         --outline: #050304;
-        
-        --header-bg: #120D10;
-        --body-bg: #DFD5D5;
-        --slot-bg: #CDC0C0;
+
+        --header-bg: #130E11;
+        --body-bg: #D9C3C6;
+        --slot-bg: #C4A9AE;
 
         --line: #5a3a4a;
         --inner-line: #6b4a55;
 
-        
         --muted: #a38c95;
 
+        /* one gradient, shared by the backdrop and the tab */
+        --glow: linear-gradient(90deg,
+            rgb(56 28 37 / 0),
+            rgb(92 41 54 / 0.75) 18%,
+            rgba(184, 74, 100, 0.87) 40%,
+            rgba(184, 74, 100, 0.906) 50%,
+            rgba(184, 74, 100, 0.87) 60%,
+            rgb(92 41 54 / 0.75) 82%,
+            rgb(56 28 37 / 0));
 
-
-        --area-bg: #b84a63;
-
-        
+        position: relative;
         width: min(100%, 1300px);
         margin-inline: auto;
-        padding-block: 5rem 4rem; /* top room for the hanging suit tab */
+        padding-block: 4rem;
         box-sizing: border-box;
-
-        /* lighter plum "results" area, full width */
-        border-image: linear-gradient(var(--area-bg), var(--area-bg)) fill 0 / / 0 100vmax;
-        position: relative; 
-        padding-block: 4rem 4rem; 
-        
     }
 
-    /* Two full-width divider lines */
-    .home-credits-container::before,
-    .home-credits-container::after {
-        content: "";
+    /* -------------------- BACKDROP -------------------- */
+
+    .backdrop {
         position: absolute;
+        top: 0;
+        bottom: 0;
         left: 50%;
         width: 100vw;
-        transform: translateX(-50%);
+        translate: -50% 0;
+        z-index: -1;
+        overflow: hidden;
         pointer-events: none;
-        
-        
+        background: var(--glow) center / max(100vw, 1450px) 100% no-repeat;
     }
 
-    /* upper line: thin, muted */
-    .home-credits-container::before {
-        top: 0rem;
-        border-top: 2px solid var(--line);
-        
+    /* never narrower than this: phones crop it instead of rearranging it */
+    .stage {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: max(100%, 1450px);
+        translate: -50% 0;
+        opacity: 0.85;
+        mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.25), #000 30% 70%, rgb(0 0 0 / 0.25));
     }
+
+    .suit {
+        position: absolute;
+        top: 50%;
+        width: 600px;
+        height: 600px;
+        translate: -50% -50%;
+        color: rgb(255 235 232 / 0.12);
+        mask-image: linear-gradient(135deg, #000, rgb(0 0 0 / 0.25));
+    }
+
+    .suit.left:not(.small),
+    .suit.right:not(.small) {
+        top: 38%;
+        width: 560px;
+        height: 560px;
+    }
+
+    /* small ones: lower and closer to the panel */
+    .suit.small {
+        top: 76%;
+        width: 220px;
+        height: 220px;
+    }
+
+
+    .suit :global(svg) { display: block; }
+    .suit.small { width: 340px; height: 340px; }
+    .suit.left { left: 80px; }
+    .suit.left.small { left: 230px; }
+    .suit.right { left: calc(100% - 80px); }
+    .suit.right.small { left: calc(100% - 230px); }
+
+    /* -------------------- SUIT TAB -------------------- */
 
     .archive-tab {
         position: absolute;
-        top: -3.8rem; 
+        top: -3.8rem;
         left: 50%;
         transform: translateX(-50%);
         z-index: 1;
@@ -127,23 +181,20 @@ const rotations = [0, 0, 0];
         padding: 0 2rem;
         box-sizing: border-box;
 
-        background: #b84a63;
-        border: 3px solid var(--outline);
-        border-bottom: none;
-        border-radius: 16px 16px 0 0 ;
+        /* same size and centre as the backdrop; the dark base hides the line behind */
+        background: var(--glow) center / max(100vw, 1450px) 100% no-repeat #161213;
+        border-radius: 16px 16px 0 0;
 
-        color: var(--cream);
+        color: #130E11;
         font-size: 1.6rem;
         line-height: 1;
         user-select: none;
-        
     }
 
     /* -------------------- PANEL -------------------- */
 
     .credits-panel {
         position: relative;
-        border: 3px solid var(--outline);
         border-radius: 16px;
         overflow: hidden;
         background: var(--body-bg);
@@ -154,7 +205,6 @@ const rotations = [0, 0, 0];
         content: "";
         position: absolute;
         inset: 15px;
-        border: 2px solid var(--inner-line);
         border-radius: 11px;
         pointer-events: none;
         z-index: 2;
@@ -328,16 +378,14 @@ const rotations = [0, 0, 0];
             padding: 2rem 0.75rem;
         }
 
-        .home-credits-container::before { top: 0.6rem; }
-        .home-credits-container::after  { top: 1.3rem; }
-
         .archive-tab {
+            display: none;
             width: min(70%, 260px);
-            top: -2.5rem; 
+            top: -2.5rem;
             height: 2.5rem;
-            padding: 0rem 2rem;
+            padding: 0 2rem;
             font-size: 1.2rem;
-            border-radius: 12px 12px 0 0 ;
+            border-radius: 12px 12px 0 0;
         }
 
         .credits-panel::after {
@@ -395,6 +443,9 @@ const rotations = [0, 0, 0];
         .credit-slot :global(.credit-card-clip) {
             display: none;
         }
+
+        .suit { display: none; }
+        .suit.left.small { display: block; left: 50%; }
     }
 
 </style>

@@ -7,35 +7,16 @@ const { href = '/contact' } = Astro.props;
 ---
 
 <div class="next-level-container">
-    <div class="next-level-row">
+    <div class="next-level-go">
+        <div class="next-level-sign" aria-hidden="true">Contact me</div>
+        <div class="next-level-pole" aria-hidden="true"></div>
 
-        <!-- Chip stack: the winnings -->
-        <div class="next-level-chips" aria-hidden="true">
-            <span class="chip chip-plum"><span class="chip-core">♠</span></span>
-            <span class="chip chip-cream"><span class="chip-core">♣</span></span>
-            <span class="chip chip-rose"><span class="chip-core">♥</span></span>
-        </div>
-
-        <div class="next-level-text">
-            <span class="next-level-title">Level</span>
-            <span class="next-level-title">Cleared</span>
-        </div>
-
-        <div class="next-level-path" aria-hidden="true"></div>
-
-        <!-- Signpost + arrow button -->
-        <div class="next-level-go">
-            <div class="next-level-sign" aria-hidden="true">Contact me</div>
-            <div class="next-level-pole" aria-hidden="true"></div>
-
-            <a href={href} class="next-level-btn" aria-label="Next level: contact me">
-                <span class="next-level-btn-base"></span>
-                <span class="next-level-btn-face">
-                    <span class="next-level-btn-fill">Next level</span>
-                </span>
-            </a>
-        </div>
-
+        <a href={href} class="next-level-btn" aria-label="Next level: contact me">
+            <span class="next-level-btn-base"></span>
+            <span class="next-level-btn-face">
+                <span class="next-level-btn-fill">Next level</span>
+            </span>
+        </a>
     </div>
 </div>
 
@@ -57,108 +38,12 @@ const { href = '/contact' } = Astro.props;
 
     }
 
-    .next-level-row {
-        display: flex;
-        align-items: center;
-        gap: 1.5rem;
-    }
-
-    /* -------------------- CHIPS -------------------- */
-
-    .next-level-chips {
-        position: relative;
-        flex: none;
-        width: 8rem;
-        height: 8rem;
-    }
-
-    .chip {
-        --chip: var(--rose);
-        --chip-ink: var(--cream);
-        --chip-stripe: var(--cream);
-
-        position: absolute;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 5.5rem;
-        height: 5.5rem;
-        border-radius: 50%;
-        background: var(--chip);
-        border: 3px solid var(--outline);
-        box-sizing: border-box;
-    }
-
-    /* the dashed edge stripes */
-    .chip::before {
-        content: "";
-        position: absolute;
-        inset: 5px;
-        border-radius: 50%;
-        border: 7px dashed var(--chip-stripe);
-    }
-
-    .chip-core {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 2.8rem;
-        height: 2.8rem;
-        border-radius: 50%;
-        background: var(--chip);
-        border: 2px solid var(--outline);
-        color: var(--chip-ink);
-        font-size: 1.3rem;
-        line-height: 1;
-    }
-
-    .chip-plum  { --chip: var(--plum);  left: 0;      bottom: 0; }
-    .chip-cream { --chip: var(--card);  --chip-ink: var(--rose); --chip-stripe: var(--rose);
-                  left: 1.25rem; bottom: 1rem; }
-    .chip-rose  { left: 2.5rem;  bottom: 2rem; }
-
-    /* -------------------- TEXT -------------------- */
-
-    .next-level-text {
-        flex: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
-    }
-
-    .next-level-title {
-        color: var(--cream);
-        font-family: 'Barqen', sans-serif;
-        font-size: 44px;
-        font-weight: 700;
-        line-height: 1;
-        letter-spacing: 4px;
-        text-transform: uppercase;
-        text-shadow: 4px 4px 0 var(--outline);
-    }
-
-    .next-level-sub {
-        color: var(--muted);
-        font-size: 0.95rem;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-    }
-
-    /* -------------------- PATH -------------------- */
-
-    .next-level-path {
-        flex: 1;
-        min-width: 2rem;
-        height: 0;
-        border-top: 5px dotted var(--rose);
-    }
-
     /* -------------------- SIGNPOST + BUTTON -------------------- */
 
     .next-level-go {
         position: relative;
-        flex: none;
+        width: 18rem;
+        margin-inline: auto;
         padding-top: 4rem;
     }
 
@@ -180,7 +65,7 @@ const { href = '/contact' } = Astro.props;
 
     .next-level-pole {
         position: absolute;
-        top: 2.3rem;
+        top: 2.6rem;
         left: 4rem;
         width: 4px;
         height: 1.7rem;

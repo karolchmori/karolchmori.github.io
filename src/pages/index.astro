@@ -18,6 +18,10 @@ import HomeCredits from '../components/pages/home-credits.astro';
 import HomeFooter from '../components/pages/home-footer.astro';
 import VideoModal from '../components/widgets/VideoModal.astro';
 
+import Temp from '../components/pages/temp.astro';
+import Temp2 from '../components/pages/temp2.astro';
+import RecentCredits from '../components/pages/recent-credits.astro';
+
 import HomeIntersection from '../components/pages/home-intersection.astro';
 
 ---
@@ -50,7 +54,6 @@ import HomeIntersection from '../components/pages/home-intersection.astro';
 						</section>
 						<section class="home-credits">
 							<HomeCredits/>
-							
 						</section>
 						<section class="home-footer">
 							<HomeFooter/>
@@ -146,7 +149,7 @@ import HomeIntersection from '../components/pages/home-intersection.astro';
 
 	.home-ribbon{
 		position: absolute;
-		top: 86vh;
+		top: 87vh;
 		left: 0.1%;
 		width: 100%;
 		height: 5.4vh;
@@ -179,6 +182,11 @@ import HomeIntersection from '../components/pages/home-intersection.astro';
         justify-content: center;
 		margin-top: 2rem;
 		margin-bottom: 2vh;
+	}
+
+	
+	.home-blog {
+		padding-bottom: 0rem;
 	}
 
 	.home-credits {
@@ -217,9 +225,6 @@ import HomeIntersection from '../components/pages/home-intersection.astro';
 	}
 
 
-	.home-blog {
-		padding-bottom: 2rem;
-	}
 	
 
 	/* -------------------------------------------------------------- */ 
