@@ -24,11 +24,6 @@ const department  = entry?.data.department  ?? [];
 const slug        = entry?.data.title.toLowerCase().replace(/\s+/g, '-') ?? null;
 
 const suits = ['club', 'heart', 'diamond', 'spade'] as const;
-const ranks = ["2", "3", "4", "5", "6", "7", "8", "9", "J", "K", "A"];
-
-const cardRank = ranks[Math.floor(Math.random() * ranks.length)];
-const cardSuit = suits[Math.floor(Math.random() * suits.length)];
-const isRed = cardSuit === 'heart' || cardSuit === 'diamond';
 
 // "full" variant supports the empty/hidden placeholder states used in decks.
 // "mini" variant is used for filtered grids and starts as "pending".
@@ -56,9 +51,13 @@ const cardIcon = index % 2 !== 0 ? CardA : CardB;
     )}
 
     <div class="tool-card-content">
-        <div class="card-notch top-left" data-red={isRed}>
-            <h1 class="rank">{cardRank}</h1>
-            <Icon name={cardSuit} size="var(--notch-icon-size)" class="suit" />
+        <div class="card-notch top-left" data-suit="spade" data-red="false"> 
+            <h1 class="rank">A</h1>
+            {suits.map(suit => (
+                <span class="suit-option" data-suit-option={suit}>
+                    <Icon name={suit} size="var(--notch-icon-size)" class="suit" />
+                </span>
+            ))}
         </div>
 
         <div class="tool-card-information">
@@ -314,6 +313,15 @@ const cardIcon = index % 2 !== 0 ? CardA : CardB;
         pointer-events: none;
     }
 
+    .suit-option { display: none; }
+
+    .card-notch[data-suit="club"]    [data-suit-option="club"],
+    .card-notch[data-suit="heart"]   [data-suit-option="heart"],
+    .card-notch[data-suit="diamond"] [data-suit-option="diamond"],
+    .card-notch[data-suit="spade"]   [data-suit-option="spade"] {
+        display: contents;
+    }
+
     @keyframes flipIn {
         from { transform: translateX(20px) rotateY(-90deg) scale(0.9); opacity: 0; }
         to   { transform: translateX(0) rotateY(0deg) scale(1); opacity: 1; }
@@ -345,6 +353,20 @@ const cardIcon = index % 2 !== 0 ? CardA : CardB;
 </style>
 
 <script>
+    const ranks = ['2', '3', '4', '5', '6', '7', '8', '9', 'J', 'K', 'A'];
+    const suits = ['club', 'heart', 'diamond', 'spade'];
+    const pick = (list: string[]) => list[Math.floor(Math.random() * list.length)];
+
+    document.querySelectorAll<HTMLElement>('.tool-card .card-notch').forEach(notch => {
+        const suit = pick(suits);
+        notch.dataset.suit = suit;
+        notch.dataset.red = String(suit === 'heart' || suit === 'diamond');
+
+        const rank = notch.querySelector('.rank');
+        if (rank) rank.textContent = pick(ranks);
+    });
+
+
     document.querySelectorAll<HTMLElement>('[data-href]').forEach(card => {
         card.addEventListener('click', () => {
             const href = card.dataset.href;
