@@ -58,6 +58,7 @@ const useButtons = navigation === "buttons";
         flex-direction: column;
         opacity: 1;  /* hidden from first paint */
         transition: opacity 0.3s ease;
+        
     }
 
     .carousel-track {
@@ -88,6 +89,7 @@ const useButtons = navigation === "buttons";
         padding-right: var(--gapPad);
         scroll-padding-left: var(--gapPad);
         scroll-padding-right: var(--gapPad);
+        
 
     }
 
@@ -101,12 +103,14 @@ const useButtons = navigation === "buttons";
         scroll-snap-type: none;
         scroll-behavior: auto;
         touch-action: pan-x;
+        
     }
 
     /* Carousel Children */
     .carousel-track > :global(*) {
         flex: 0 0 var(--item-size);
         scroll-snap-align: start;
+        padding-bottom: 0.5rem;
     }
  
     .carousel-buttons {

@@ -33,14 +33,17 @@ import Icon from '../widgets/Icon.astro';
 
 	/* ---------------------- RIBBON ---------------------- */
 	.section-ribbon {
+		--outline: #993F54;
+		--words: #993F54;
+
 		position: relative;
 		box-sizing: border-box;
 		width: 100%;
 		height: 100%;
 
 		background: #10090d;
-		border-top: 2px solid #BA4964;
-		border-bottom: 2px solid #BA4964;
+		border-top: 2px solid var(--outline);
+		border-bottom: 2px solid var(--outline);
 		overflow: hidden;
 		pointer-events: none;
 		display: flex;
@@ -63,14 +66,14 @@ import Icon from '../widgets/Icon.astro';
 		font-stretch: condensed;
 		letter-spacing: 0.05em;
 		
-		color: #BA4964;
+		color: var(--words);
 		text-transform: uppercase;
 	}
 
 	:global(.home-suit) {
 		--home-suit-size: 2.6vh;
 		margin-top: -10px;
-		color: #BA4964;
+		color: var(--words);
 	}
 
 	@media (orientation: portrait), (max-aspect-ratio: 9/16) {
