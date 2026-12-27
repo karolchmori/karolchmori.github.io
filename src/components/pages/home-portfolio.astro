@@ -4,6 +4,7 @@ import SoftwareChip from '../props/SoftwareChip.astro';
 import HorizontalCarousel from '../widgets/HorizontalCarousel.astro';
 import ToolCard from '../cards/ToolCard.astro';
 
+
 import { getActiveTools } from '../../data/ToolLibrary';
 
 const activeTools = getActiveTools();
@@ -198,7 +199,9 @@ const toolEntries = (await getCollection('tool'))
 
 <script>
 
+	import { getHand } from '../../lib/pokerHand';
 
+	let handTimer: number;
 	let selectedToolId: string;
 	let changedPlaceholder = false;
 	let cardsLimit = 5;
@@ -225,6 +228,22 @@ const toolEntries = (await getCollection('tool'))
 
 			const visible = matching.slice(0, cardsLimit);
     		const mid = (visible.length - 1) / 2;
+			
+			// CALCULATE THE CARDS VALUE SHOWN ON THE SCREEN
+			// 1. read the value and suit of each card being shown
+			const shown = visible.map(card => ({
+				rank: card.querySelector('.rank')?.textContent?.trim() ?? '',
+				suit: card.querySelector<HTMLElement>('.card-notch')?.dataset.suit ?? '',
+			}));
+
+			// 2. calculate the hand and send it, once the cards have appeared
+			clearTimeout(handTimer);
+			handTimer = window.setTimeout(() => {
+				window.dispatchEvent(new CustomEvent('hand:dealt', {
+					detail: { name: shown.length ? getHand(shown) : '???' },
+				}));
+			}, shown.length * 300);
+
 
 			matching.forEach((c, i) => {
 				const isVisible = i < cardsLimit;

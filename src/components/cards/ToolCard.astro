@@ -156,6 +156,14 @@ const cardIcon = index % 2 !== 0 ? CardA : CardB;
         border-bottom-right-radius: 6cqi;
     }
 
+    .card-notch[data-rank="10"], .card-notch[data-rank="Q"] {
+        width: var(--notch-w-10);
+    }
+
+    .card-notch[data-rank="1"] .rank {
+        padding-left: 1.8cqi;
+    }
+
     .card-notch h1 {
         color: color-mix(in srgb, var(--card-black) 85%, transparent);
         font-family: 'Barqen', sans-serif;
@@ -173,7 +181,9 @@ const cardIcon = index % 2 !== 0 ? CardA : CardB;
     .card-notch .rank {
         font-size: var(--rank-size);
         margin: 0.6cqi 0;
+        white-space: nowrap;
     }
+
 
     .card-notch :global(.suit) {
         margin: var(--notch-suit-margin);
@@ -256,6 +266,7 @@ const cardIcon = index % 2 !== 0 ? CardA : CardB;
     .tool-card[data-variant="full"] {
         aspect-ratio: 500 / 750;
         --notch-w: 12.3cqi;
+        --notch-w-10: 16cqi;
         --notch-h: 28cqi;
         --notch-icon-size: 11.3cqi;
         --notch-suit-margin: -5cqi -1.6cqi;
@@ -268,6 +279,7 @@ const cardIcon = index % 2 !== 0 ? CardA : CardB;
         aspect-ratio: 500 / 650;
         opacity: 0;
         --notch-w: 11cqi;
+        --notch-w-10: 14.5cqi;
         --notch-h: 24cqi;
         --notch-icon-size: 10cqi;
         --notch-suit-margin: -4cqi -1.6cqi;
@@ -353,17 +365,20 @@ const cardIcon = index % 2 !== 0 ? CardA : CardB;
 </style>
 
 <script>
-    const ranks = ['2', '3', '4', '5', '6', '7', '8', '9', 'J', 'K', 'A'];
+    const ranks = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
     const suits = ['club', 'heart', 'diamond', 'spade'];
     const pick = (list: string[]) => list[Math.floor(Math.random() * list.length)];
 
     document.querySelectorAll<HTMLElement>('.tool-card .card-notch').forEach(notch => {
         const suit = pick(suits);
+        const value = pick(ranks);
+
         notch.dataset.suit = suit;
         notch.dataset.red = String(suit === 'heart' || suit === 'diamond');
+        notch.dataset.rank = value;
 
         const rank = notch.querySelector('.rank');
-        if (rank) rank.textContent = pick(ranks);
+        if (rank) rank.textContent = value;
     });
 
 

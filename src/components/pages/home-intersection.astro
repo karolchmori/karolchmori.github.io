@@ -20,7 +20,7 @@ import Icon from '../widgets/Icon.astro';
     
     <span class="home-intersection-hand">
         <span class="home-intersection-name-small">Your hand</span>
-        <span class="home-intersection-name">Flush</span>
+        <span class="home-intersection-name" aria-live="polite">???</span>
     </span>
 </div>
 
@@ -145,3 +145,10 @@ import Icon from '../widgets/Icon.astro';
     }
 
 </style>
+
+<script>
+    window.addEventListener('hand:dealt', (e) => {
+        const name = document.querySelector('.home-intersection-name');
+        if (name) name.textContent = (e as CustomEvent).detail.name;
+    });
+</script>
