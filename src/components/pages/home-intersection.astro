@@ -1,142 +1,84 @@
 ---
+import Icon from '../widgets/Icon.astro';
 ---
-
-<section class="home-intersection" aria-label="Continue to another section">
-    <div class="home-intersection-container">
-        <a href="/about-me" class="home-aboutme-btn">
-            <small class="home-nav-label">About me</small>
-            <span class="home-nav-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                    <circle cx="12" cy="7" r="4" />
-                    <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
-                </svg>
+<div class="home-intersection-container">
+    <div class="home-intersection-buttons">
+       <a href="/about-me" class="home-aboutme-btn">
+            <span class="home-nav-label">About me</span>
+            <span class="home-nav-icon">
+                <Icon name="person" size="1.6rem" />
             </span>
         </a>
         <a href="/blog" class="home-blog-btn">
-            <small class="home-nav-label">Blog</small>
-            <span class="home-nav-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                    <path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-11a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1m3 0v18" />
-                    <path d="M13 8h2" />
-                    <path d="M13 12h2" />
-                </svg>
+            <span class="home-nav-label">Blog</span>
+            <span class="home-nav-icon">
+                <Icon name="blog" size="1.6rem" />
                 <span class="home-intersection-badge"></span>
             </span>
-        </a>
-        <span class="home-intersection-hand">
-            <small>Your hand</small>
-            <span class="home-intersection-name">Flush</span>
-        </span>
+        </a> 
     </div>
-</section>
+    
+    <span class="home-intersection-hand">
+        <span class="home-intersection-name-small">Your hand</span>
+        <span class="home-intersection-name">Flush</span>
+    </span>
+</div>
+
 
 <style>
-    .home-intersection {
+
+
+    .home-intersection-container {
         --rose: #BA4964;
-        --rose-btn: #C4566F;
         --cream: #c9a9b5;
         --plum-text: #6b4a55;
         --outline: #050304;
-        --tray-top: #0d070bb9;
-        --tray-bottom: #160d12b4;
-        --ledge: #24161d;
         --badge: #d9363e;
-        --edge: 5px;
 
-        position: relative;
-        z-index: 1;
-        padding: 1rem 0rem;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        text-transform: uppercase;
+
+    
         border-top: 3px solid var(--rose);
         border-bottom: 3px solid var(--rose);
-        background: linear-gradient(
-            to bottom,
-            transparent 0%,
-            var(--tray-top) 10%,
-            var(--tray-bottom) 90%,
-            transparent 100%
-        );
+        background: linear-gradient( to bottom, transparent 0%, #160d12b4 15%, #160d12b4 85%, transparent 100% );
     }
 
-    /* Right side: Your hand / Flush */
-    .home-intersection-hand {
+    /* ----------------------------------------- */
+    /* --------------- LEFT SIDE --------------- */
+    /* ----------------------------------------- */
+
+    .home-intersection-buttons {
         display: flex;
-        grid-area: hand;
-        flex-direction: column;
-        align-items: flex-end;
-        justify-content: center;
-        align-self: center;
-        justify-self: end;
-        gap: 0.2rem;
-        text-transform: uppercase;
-        line-height: 1;
-    }
-
-    .home-intersection-hand small {
-        font-size: 0.7rem;
-        letter-spacing: 0.35em;
-        margin-right: -0.35em;
-        color: #c9a9b5;
-    }
-
-    .home-intersection-name {
-        display: flex;
-        align-items: center;
-        gap: 0.7rem;
-        color: var(--rose-btn);
-        font-size: 1.9rem;
-        font-weight: 700;
-        letter-spacing: 0.07em;
-        text-shadow: 2px 2px 0 var(--outline);
-    }
-
-    /* suits on both sides of the name */
-    .home-intersection-name::before,
-    .home-intersection-name::after {
-        content: "♠";
-        font-size: 1rem;
-        color: var(--rose-btn);
-        text-shadow: none;
-    }
-
-    .home-intersection-name::after {
-        content: "♦";
-    }
-
-    /* Left side: icon buttons with a label on top */
-    .home-intersection-container {
-        display: grid;
-        grid-template-columns: 6rem 6rem 1fr;
-        grid-template-areas: "about blog hand";
-
-        width: min(97%, 1400px);
-        margin-inline: auto;
-        padding: 3px;
         gap: 1rem;
-    }
-
-    .home-intersection-container a {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.4rem;
-        text-decoration: none;
-        text-transform: uppercase;
         font-weight: 700;
+        padding: 0.5rem 0.5rem 1rem 3rem;
     }
 
-    .home-aboutme-btn { grid-area: about; }
-    .home-blog-btn { grid-area: blog; }
-
-    .home-nav-label {
-        font-size: 0.7rem;
-        line-height: 1;
-        letter-spacing: 0.2em;
-        padding-left: 0.2em; /* balances the trailing letter-spacing so it centers */
+    .home-intersection-buttons a {
+        text-decoration: none;
+        min-width: 70px;
         text-align: center;
-        white-space: nowrap;
-        color: var(--cream);
     }
+
+    .home-intersection-container a:hover {
+        filter: brightness(1.1);
+    }
+
+
+    .home-intersection-badge {
+        position: absolute;
+        top: -8px;
+        right: -10px;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        border: 2px solid var(--outline);
+        background: var(--badge);
+    }
+
 
     .home-nav-icon {
         position: relative;
@@ -146,109 +88,60 @@
         padding: 0.55rem;
         color: var(--plum-text);
         background: var(--cream);
-        border-radius: var(--edge);
-        transition: filter 0.15s ease;
+        border-radius: 5px;
     }
 
-    .home-nav-icon svg {
-        width: 1.6rem;
-        height: 1.6rem;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+    .home-nav-label {
+        line-height: 1;
+        letter-spacing: 0.15em;
     }
 
-    .home-intersection-container a:hover {
-        filter: brightness(1.1);
+    .home-nav-label,
+    .home-intersection-name-small {
+        font-size: 0.7rem;
+        color: var(--cream);
     }
 
-    .home-intersection-container a:focus-visible {
-        outline: none;
+    .home-intersection-name-small {
+        letter-spacing: 0.3em;
     }
 
-    .home-intersection-container a:focus-visible .home-nav-icon {
-        outline: 2px solid var(--cream);
-        outline-offset: 3px;
+
+    /* ------------------------------------------ */
+    /* --------------- RIGHT SIDE --------------- */
+    /* ------------------------------------------ */
+    .home-intersection-hand {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: center;
+        justify-self: end;
+        gap: 0.2rem;
+        line-height: 1;
+        padding-right: 3rem;
     }
 
-    /* Red badge on the icon's corner */
-    .home-intersection-badge {
-        position: absolute;
-        top: -7px;
-        right: -7px;
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        background: var(--badge);
-        box-shadow: 0 0 0 2px var(--outline);
+    
+    .home-intersection-name {
+        color: var(--rose);
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 0.2rem;
     }
 
-    /* Mobile: unchanged look, text buttons joined together */
+
+
     @media (orientation: portrait), (max-aspect-ratio: 9/16) {
+
+        .home-intersection-buttons {
+            padding: 0.5rem 0.5rem 1rem 1rem;
+        }
+
         .home-intersection-hand {
-            display: none;
-        }
-
-        .home-intersection-container {
-            gap: 0.2rem;
-            grid-template-columns: auto;
-            grid-template-areas: "about blog";
-        }
-
-        .home-intersection-container a {
-            flex-direction: row;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.9rem 1rem;
-            font-size: 1.2rem;
-            line-height: 1;
-            letter-spacing: 0.1em;
-            transition: filter 0.15s ease;
+            padding-right: 1rem;
         }
 
 
-        .home-intersection-container a:focus-visible {
-            outline: 2px solid var(--cream);
-            outline-offset: 3px;
-        }
-
-        .home-intersection-container a:focus-visible .home-nav-icon {
-            outline: none;
-        }
-
-        /* the label becomes the button text, the icon box only holds the badge */
-        .home-nav-label {
-            font-size: inherit;
-            letter-spacing: inherit;
-            padding-left: 0;
-            color: inherit;
-        }
-
-        .home-nav-icon {
-            position: static;
-            padding: 0;
-            background: none;
-            border-radius: 0;
-        }
-
-        .home-nav-icon svg {
-            display: none;
-        }
-
-
-        .home-aboutme-btn {
-            color: var(--plum-text);
-            background: #c9a9b5;
-            border-radius: var(--edge) 0 0 var(--edge);
-        }
-
-        .home-blog-btn {
-            color: var(--cream);
-            background: var(--rose-btn);
-            border-radius: 0 var(--edge) var(--edge) 0;
-        }
     }
+
 </style>
