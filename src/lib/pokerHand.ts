@@ -21,3 +21,22 @@ export function getHand(cards: { rank: string; suit: string }[]) {
     if (first === 2) return 'Pair';
     return 'High card';
 }
+
+
+/*
+
+| Priority | Hand | Condition |
+|---|---|---|
+| 1 | Royal flush | Straight + flush starting at 10 |
+| 2 | Straight flush | Straight + flush |
+| 3 | Four of a kind | `first === 4` |
+| 4 | Full house | `first === 3 && second === 2` |
+| 5 | Flush | `flush` |
+| 6 | Straight | `straight` |
+| 7 | Three of a kind | `first === 3` |
+| 8 | Two pair | `first === 2 && second === 2` |
+| 9 | Pair | `first === 2` |
+| 10 | High card | None of the above |
+
+
+*/

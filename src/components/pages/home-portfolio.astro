@@ -24,10 +24,10 @@ const toolEntries = (await getCollection('tool'))
         <a href="/work/tools" class="btn btn-secondary">All tools</a>
     </p>
 
-    <HorizontalCarousel class="tool-card-placeholder" itemSize='30vh' gap={2} navigation='none'>
+    <HorizontalCarousel class="tool-card-placeholder" itemSize='28vh' gap={2} navigation='none'>
         <ToolCard index={0} variant="full" />
     </HorizontalCarousel>
-    <HorizontalCarousel class="tool-card-selected" itemSize='30vh' gap={0} navigation='none'>
+    <HorizontalCarousel class="tool-card-selected" itemSize='28vh' gap={0} navigation='none'>
         {toolEntries.map((entry, i) => (
             <div class="fan-item">
                 <ToolCard entry={entry} index={i} variant="full" />
@@ -53,7 +53,7 @@ const toolEntries = (await getCollection('tool'))
         align-items: center;
 		overflow: hidden;
 
-		height: 82vh;
+		height: 80vh;
 		margin-top: 12vh;
 		width: 100vw;
 		max-width: max(1800px, 170vh);
@@ -133,7 +133,7 @@ const toolEntries = (await getCollection('tool'))
 	:global(.tool-card-placeholder),
 	:global(.tool-card-selected) {
 		grid-area: cards;
-		height: 52vh;
+		height: 48vh;
 		min-width: 0;
     	max-width: 100%;
 		
@@ -189,7 +189,6 @@ const toolEntries = (await getCollection('tool'))
         :global(.home-softwareChips) {
             margin-top: -3vh;
         }
-
 
     }
 

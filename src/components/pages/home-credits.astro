@@ -1,7 +1,7 @@
 ---
 import { creditLibrary } from '../../data/CreditsLibrary';
 import WorkCard from '../cards/WorkCard.astro';
-import Icon from '../widgets/Icon.astro';
+import Icon, { type IconName } from '../widgets/Icon.astro';
 
 const lastCredits = [...creditLibrary]
 	.sort((a, b) => b.year - a.year)
@@ -15,12 +15,16 @@ const rotations = [0, 0, 0];
 
 const level = 1;
 
-// set earned to match the fields you've really worked in
-const medals = [
-	{ name: 'Film', earned: true, icon: 'M4 5h16v14H4z M8 5v14 M16 5v14 M4 12h16' },
-	{ name: 'Games', earned: true, icon: 'M8 7h8a5 5 0 0 1 2 10l-3-3H9l-3 3A5 5 0 0 1 8 7z M8 9v4 M6 11h4' },
-	{ name: 'TV', earned: false, icon: 'M3 8h18v12H3z M8 3l4 5 4-5' },
-];
+// a badge lights up if creditLibrary has that type
+// each type's icon is the Icon.astro entry with the same name in lowercase
+const iconFor = (type: string) => type.toLowerCase() as IconName;
+
+const medals = ['Film', 'Series', 'Short', 'Commercial', 'Game']
+	.map((type) => ({
+		type,
+		earned: creditLibrary.some((credit) => credit.type === type),
+	}))
+	.sort((a, b) => Number(b.earned) - Number(a.earned)); // unlocked first
 ---
 
 <div class="home-credits-container">
@@ -56,15 +60,14 @@ const medals = [
 
             <div class="credits-progress">
                 <ul class="credits-medals">
-                    {medals.map((medal) => {
-                        const label = medal.earned ? medal.name : `${medal.name} (locked)`;
-                        return (
-                            <li class:list={['credits-medal', { locked: !medal.earned }]}
-                                data-name={label} aria-label={label} tabindex="0">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={medal.icon} /></svg>
-                            </li>
-                        );
-                    })}
+                    {medals.map((medal) => (
+                        <li class:list={['credits-medal', { locked: !medal.earned }]}
+                            data-name={medal.type}
+                            aria-label={medal.earned ? medal.type : `${medal.type}, not yet earned`}
+                            tabindex="0">
+                            <Icon name={iconFor(medal.type)} size="55%" />
+                        </li>
+                    ))}
                 </ul>
                 <div class="credits-progress-bar"
                     role="img"
@@ -82,8 +85,8 @@ const medals = [
                     <div class="credit-slot-card">
                         <WorkCard entry={credit} index={i}/>
                     </div>
-                    <span class="credit-slot-num" aria-hidden="true">
-                        {String(i + 1).padStart(2, '0')}
+                    <span class="credit-slot-type" role="img" aria-label={credit.type} title={credit.type}>
+                        <Icon name={iconFor(credit.type)} size="1.35rem" />
                     </span>
                 </div>
             ))}
@@ -360,14 +363,6 @@ const medals = [
         color: var(--muted);
     }
 
-    .credits-medal svg {
-        width: 55%;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-        stroke-linejoin: round;
-    }
-
     .credits-medal:hover::after,
     .credits-medal:focus::after {
         content: attr(data-name);
@@ -438,19 +433,20 @@ const medals = [
         transform: translateY(-6px) rotate(0deg);
     }
 
-    .credit-slot-num {
+    .credit-slot-type {
         position: absolute;
         bottom: 0;
         left: 50%;
         transform: translate(-50%, 50%);
-        padding: 0 0.6rem;
-        background: var(--body-bg);
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2rem;
+        box-sizing: border-box;
         border: 2px solid var(--line);
         border-radius: 6px;
+        background: var(--body-bg);
         color: #292124;
-        font-size: 0.9rem;
-        letter-spacing: 0.15em;
-        line-height: 1.4;
     }
 
     /* -------------------- MOBILE -------------------- */
@@ -462,7 +458,7 @@ const medals = [
 
         .archive-tab {
             display: none;
-            width: min(70%, 200px);
+            width: min(70%, 260px);
             top: -2.5rem;
             height: 2.5rem;
             padding: 0 2rem;
@@ -516,17 +512,17 @@ const medals = [
         }
 
         .credits-progress {
-            width: clamp(84px, 28%, 240px);
+            width: clamp(124px, 36%, 300px);
             gap: 0.5rem;
         }
 
         .credits-medals {
-            gap: 0.25rem;
+            gap: 3px;
         }
 
         .credits-medal {
-            width: clamp(1.5rem, 6vw, 2.5rem);
-            height: clamp(1.5rem, 6vw, 2.5rem);
+            width: clamp(1.35rem, 5vw, 2.5rem);
+            height: clamp(1.35rem, 5vw, 2.5rem);
             border-width: 1px;
         }
 
@@ -549,9 +545,15 @@ const medals = [
             border-radius: 8px;
         }
 
-        .credit-slot-num {
-            font-size: 0.7rem;
-            padding: 0 0.35rem;
+        .credit-slot-type {
+            width: 2rem;
+            height: 1.5rem;
+            border-width: 1px;
+        }
+
+        .credit-slot-type :global(svg) {
+            width: 1rem;
+            height: 1rem;
         }
 
         .credit-slot :global(.credit-card-clip) {
